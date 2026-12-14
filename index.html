@@ -1,305 +1,498 @@
 
 
+
+
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Little World ♡</title>
+
+    <!-- 羊村的希望 -->
+    <title>自我介紹一下，我是一隻羊｜Personal Portfolio</title>
+
+    <meta name="description" content="這裡是羊村大家庭，目前只有我一個人">
+
+    <!-- 連結 CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- 導覽列 -->
-    <nav class="navbar">
-        <a href="#home" class="logo">♡ My World</a>
+    <!-- ================================= -->
+    <!-- 1. 導覽列 -->
+    <!-- ================================= -->
 
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#favorites">Favorites</a>
-            <a href="#reading">Reading</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#works">Works</a>
-        </div>
-    </nav>
+    <header class="header">
+        <nav class="navbar">
 
-    <!-- 首頁 -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="welcome">✧ WELCOME TO MY WORLD ✧</p>
+            <!-- 【自己填寫】網站左上角名稱 -->
+            <a href="#home" class="logo">羊村介紹</a>
 
-            <h1>歡迎來到我的小小世界！♡</h1>
+            <ul class="nav-links">
+                <li><a href="#about">關於我</a></li>
+                <li><a href="#skills">能力</a></li>
+                <li><a href="#experience">就學經歷</a></li>
+                <li><a href="#projects">專案</a></li>
+                <li><a href="#contact">【導覽文字】</a></li>
+            </ul>
 
-            <p class="hero-text">
-                A little world filled with dreams, music and happiness.
-            </p>
-
-            <a href="#about" class="main-btn">Explore My World ♡</a>
-        </div>
-
-        <div class="hero-decoration">☁️ ✧ 🌷 ✨</div>
-
-        <div class="clock-card">
-            <p>Today is a beautiful day ♡</p>
-            <h3 id="date">Loading...</h3>
-            <h2 id="time">00:00:00</h2>
-        </div>
-    </section>
+        </nav>
+    </header>
 
 
-    <!-- 個人介紹 -->
-    <section id="about" class="section">
-        <p class="section-label">GET TO KNOW ME</p>
-        <h2>About Me <span>♡</span></h2>
+    <main>
 
-        <div class="about-card">
-            <div class="avatar">🌷</div>
+        <!-- ================================= -->
+        <!-- 2. 首頁 / 個人基本資料 -->
+        <!-- ================================= -->
 
-            <div class="about-text">
-                <h3>Hi! Nice to meet you!</h3>
+        <section id="home" class="hero section">
 
-                <p>
-                    哈囉！歡迎來到我的個人網站！
-                    我是一個喜歡音樂、KPOP、鋼琴和閱讀小說的人。
-                    喜歡探索新事物，也喜歡記錄生活中的美好時刻。
+            <div class="hero-content">
+
+                <!-- 【自己填寫】英文小標題 -->
+                <p class="hero-subtitle">
+                 解鎖一隻羊的無趣小事
                 </p>
 
-                <p>
-                    這個網站紀錄了我的興趣、生活和學習成果。
-                </p>
-            </div>
-        </div>
-    </section>
+                <!-- 【自己填寫】姓名 -->
+                <h1>
+                    一隻羊
+                </h1>
 
-
-    <!-- 我的最愛 -->
-    <section id="favorites" class="section favorites-section">
-        <p class="section-label">THINGS I LOVE</p>
-        <h2>My Favorites <span>♡</span></h2>
-
-        <div class="favorite-grid">
-
-            <!-- Music -->
-            <div class="info-card music-card">
-                <div class="card-icon">🎧</div>
-                <h3>Music</h3>
-
-                <div class="artist-intro">
-                    <h4>About PLAVE</h4>
-
-                    <img src="images/plave.jpg" alt="PLAVE 團體照片">
-
-                    <p>
-                        PLAVE 是韓國的虛擬男子團體，
-                        由五位真人成員組成，並不是 AI！
-                        他們透過動態捕捉技術進行表演，
-                        結合音樂、舞蹈與虛擬角色，
-                        展現獨特的舞台魅力。
-                    </p>
-                </div>
-
-                <div class="recommended-songs">
-                    <h4>My Recommended Songs ♡</h4>
-
-                    <!-- Wait for you -->
-                    <div class="song-item">
-                        <img src="images/waitforyou.jpg"
-                             alt="Wait for you 封面">
-
-                        <div class="song-info">
-                            <h5>기다릴게 (Wait for you)</h5>
-                            <p>PLAVE · Debut Song</p>
-                            <p>
-                                PLAVE 的出道歌曲，
-                                是認識這個團體很好的起點。
-                            </p>
-
-                            <a href="https://youtu.be/cFm8fTRW_so?si=Caz0p6krdgTbKv26"
-                               target="_blank" rel="noopener noreferrer">
-                                ▶ Play
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- The 6th Summer -->
-                    <div class="song-item">
-                        <img src="images/sixthsummer.jpg"
-                             alt="The 6th Summer 封面">
-
-                        <div class="song-info">
-                            <h5>The 6th Summer</h5>
-                            <p>PLAVE · 여섯 번째 여름</p>
-
-                            <a href="https://youtu.be/c_yCRwh97M8?si=BDtwZIX7zjM8LNPJ"
-                               target="_blank" rel="noopener noreferrer">
-                                ▶ Play
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reading -->
-            <div class="info-card reading-card">
-                <div class="card-icon">📖</div>
-                <h3>Reading</h3>
-
-                <p>
-                    喜歡閱讀小說，享受沉浸在故事裡的時光。
+                <!-- 【自己填寫】簡短自我介紹 -->
+                <p class="hero-description">
+                   沒有甚麼特別的興趣，硬要說的話就是睡覺，第五人格，還有追星
                 </p>
 
-                <a href="#reading" class="text-link">
-                    Explore My Books →
+                <!-- 按鈕會連結到個人介紹 -->
+                <a href="#about" class="main-button">
+                    about me
                 </a>
+
             </div>
 
-        </div>
-    </section>
+            <div class="hero-image">
+
+                <!-- 【自己填寫】將照片放進 images 資料夾 -->
+                <!-- 把下面的檔名改成自己的照片檔名 -->
+                <img src="images/【照片檔名】.jpg"
+                     alt="【填入照片說明】">
+
+            </div>
+
+        </section>
 
 
-    <!-- 小說推薦 -->
-    <section id="reading" class="section reading-section">
-        <p class="section-label">MY BOOK COLLECTION</p>
-        <h2>My Reading Corner <span>♡</span></h2>
+        <!-- ================================= -->
+        <!-- 3. 個人介紹 -->
+        <!-- ================================= -->
 
-        <p class="reading-intro">
-            我喜歡閱讀小說，因為不同的故事能帶我進入不同的世界。
-            我也喜歡從角色的選擇與情節發展中，
-            思考人性、現實與各種不同的可能性。
-        </p>
+        <section id="about" class="section">
 
-        <div class="book-list">
+            <div class="section-heading">
 
-            <!-- 小說一 -->
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/midi.jpg" alt="謎底小說封面">
+                <p class="section-label">
+                    解鎖一隻羊的無趣小事
+                </p>
+
+                <h2>
+                    解鎖一隻羊的無趣小事
+                </h2>
+
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+
+                    <!-- 【自己填寫】個人介紹區的照片 -->
+                    <img src="images/【照片檔名】.jpg"
+                         alt="【填入照片說明】">
+
                 </div>
 
-                <div class="book-info">
-                    <span class="book-tag">MYSTERY</span>
-                    <h3>《謎底》</h3>
+                <div class="about-text">
+
+                    <!-- 【自己填寫】介紹標題 -->
+                    <h3>【填入小標題】</h3>
+
+                    <!-- 【自己填寫】自我介紹 -->
+                    <p>
+                         沒有甚麼特別的興趣，硬要說的話就是睡覺，第五人格，還有追星
+                    </p>
 
                     <p>
-                        一本帶有懸疑氛圍的作品，透過故事中的線索
-                        與情節發展，引導讀者逐漸接近真相，
-                        讓人忍不住想繼續閱讀，找出故事背後的謎底。
-                    </p>
-                </div>
-            </div>
+                        Hello！我是一隻羊，一個喜歡音樂、動漫與各種有趣事物的人。
 
-            <!-- 小說二 -->
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/do-androids-dream.jpg"
-                         alt="仿生人會夢見電子羊嗎小說封面">
-                </div>
+比起一成不變的生活，我更喜歡探索不同的事物。平常會聽 K-pop、看動漫、閱讀小說，也喜歡收藏喜愛的偶像小卡。
 
-                <div class="book-info">
-                    <span class="book-tag">SCIENCE FICTION</span>
-                    <h3>《仿生人會夢見電子羊嗎？》</h3>
-
-                    <p class="book-author">
-                        作者：菲利普・K・迪克
+目前正在接觸程式設計，期待未來能把自己的興趣與所學結合，創造出有趣又獨特的作品。
                     </p>
 
-                    <p>
-                        故事描寫核戰後的世界，以及人類與仿生人之間的關係。
-                        透過仿生人的存在，探討人類、生命、情感與真實的界線，
-                        讓讀者思考究竟什麼才是真正的人。
-                    </p>
+                    <!-- 【自己填寫】個人基本資料 -->
+                    <div class="personal-info">
+
+                        <p>
+                            <strong>IG：</strong>
+                            @wiunjk_22194
+                        </p>
+
+                        <p>
+                            <strong>Threads：</strong>
+                             @wiunjk_22194
+                        </p>
+
+                       
+                    </div>
+
                 </div>
+
             </div>
 
-        </div>
-    </section>
+        </section>
 
 
-    <!-- 生活相簿 -->
-    <section id="gallery" class="section gallery-section">
-        <p class="section-label">LITTLE MEMORIES</p>
-        <h2>My Gallery <span>♡</span></h2>
+        <!-- ================================= -->
+        <!-- 4. 技能展示 -->
+        <!-- 至少需要 3 個技能 -->
+        <!-- ================================= -->
 
-        <div class="gallery-grid">
-            <div class="gallery-item gallery-one">
-                <span>🌷</span>
-                <p>Beautiful Days</p>
+        <section id="skills" class="section">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    my instere
+                </p>
+
+                <h2>
+                   我的興趣
+                </h2>
+
             </div>
 
-            <div class="gallery-item gallery-two">
-                <span>☁️</span>
-                <p>Little Moments</p>
+            <div class="skills-container">
+
+                <!-- 技能 1 -->
+                <div class="skill-card">
+
+                    <h3>【填入技能名稱】</h3>
+
+                    <p>【填入技能說明】</p>
+
+                    <div class="skill-bar">
+                        <div class="skill-progress"
+                             style="width: 0%;"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- 技能 2 -->
+                <div class="skill-card">
+
+                    <h3>【填入技能名稱】</h3>
+
+                    <p>【填入技能說明】</p>
+
+                    <div class="skill-bar">
+                        <div class="skill-progress"
+                             style="width: 0%;"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- 技能 3 -->
+                <div class="skill-card">
+
+                    <h3>【填入技能名稱】</h3>
+
+                    <p>【填入技能說明】</p>
+
+                    <div class="skill-bar">
+                        <div class="skill-progress"
+                             style="width: 0%;"></div>
+                    </div>
+
+                </div>
+
+
+                <!-- 技能 4 -->
+                <div class="skill-card">
+
+                    <h3>【填入技能名稱】</h3>
+
+                    <p>【填入技能說明】</p>
+
+                    <div class="skill-bar">
+                        <div class="skill-progress"
+                             style="width: 0%;"></div>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="gallery-item gallery-three">
-                <span>🎀</span>
-                <p>Sweet Memories</p>
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 5. 學習 / 工作經歷時間軸 -->
+        <!-- 至少需要 3 個事件 -->
+        <!-- ================================= -->
+
+        <section id="experience" class="section">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    【填入英文小標題】
+                </p>
+
+                <h2>
+                    【填入經歷區塊標題】
+                </h2>
+
             </div>
 
-            <div class="gallery-item gallery-four">
-                <span>🌙</span>
-                <p>Dreamy Nights</p>
-            </div>
-        </div>
+            <div class="timeline">
 
-        <p class="gallery-note">
-            未來可以把自己喜歡的照片放在這裡 ♡
+                <!-- 經歷 1 -->
+                <div class="timeline-item">
+
+                    <span class="timeline-date">
+                        中和高中
+                    </span>
+
+                    <div class="timeline-content">
+
+                        <h3>輔仁大學 </h3>
+
+                        <p>
+                            從高中累死累活考上大學，結果根本不喜歡上大學
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 經歷 2 -->
+                <div class="timeline-item">
+
+                    <span class="timeline-date">
+                        2026 9.15
+                    </span>
+
+                    <div class="timeline-content">
+
+                        <h3>泰瑞莎補習打工</h3>
+
+                        <p>
+                            小朋友的作業有夠難改
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 經歷 3 -->
+                <div class="timeline-item">
+
+                    <span class="timeline-date">
+                        【填入年份或日期】
+                    </span>
+
+                    <div class="timeline-content">
+
+                        <h3>【填入經歷名稱】</h3>
+
+                        <p>
+                            【填入這段經歷的內容】
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 6. 作品集 -->
+        <!-- 至少需要 3 個作品 -->
+        <!-- ================================= -->
+
+        <section id="projects" class="section">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    【填入英文小標題】
+                </p>
+
+                <h2>
+                    【填入作品區塊標題】
+                </h2>
+
+            </div>
+
+            <div class="projects-container">
+
+
+                <!-- 作品 1 -->
+                <article class="project-card">
+
+                    <div class="project-image">
+
+                        <!-- 【自己填寫】作品圖片 -->
+                        <img src="images/【作品圖片檔名】.jpg"
+                             alt="【填入圖片說明】">
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>【填入作品名稱】</h3>
+
+                        <p>
+                            【填入作品介紹】
+                        </p>
+
+                        <a href="【填入作品網址】"
+                           target="_blank">
+                            【填入連結文字】
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 作品 2 -->
+                <article class="project-card">
+
+                    <div class="project-image">
+
+                        <img src="images/【作品圖片檔名】.jpg"
+                             alt="【填入圖片說明】">
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>【填入作品名稱】</h3>
+
+                        <p>
+                            【填入作品介紹】
+                        </p>
+
+                        <a href="【填入作品網址】"
+                           target="_blank">
+                            【填入連結文字】
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 作品 3 -->
+                <article class="project-card">
+
+                    <div class="project-image">
+
+                        <img src="images/【作品圖片檔名】.jpg"
+                             alt="【填入圖片說明】">
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>【填入作品名稱】</h3>
+
+                        <p>
+                            【填入作品介紹】
+                        </p>
+
+                        <a href="【填入作品網址】"
+                           target="_blank">
+                            【填入連結文字】
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 7. 聯絡方式 -->
+        <!-- ================================= -->
+
+        <section id="contact" class="section">
+
+            <div class="section-heading">
+
+                <p class="section-label">
+                    【填入英文小標題】
+                </p>
+
+                <h2>
+                    【填入聯絡區塊標題】
+                </h2>
+
+            </div>
+
+            <div class="contact-content">
+
+                <p>
+                    【填入聯絡說明】
+                </p>
+
+                <!-- 【自己填寫】Email -->
+                <a href="mailto:【填入Email】"
+                   class="contact-link">
+                    【填入顯示文字】
+                </a>
+
+                <!-- 【自己填寫】其他聯絡方式 -->
+                <p>
+                    【填入其他聯絡資訊】
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- 8. 頁尾 -->
+    <!-- ================================= -->
+
+    <footer class="footer">
+
+        <p>
+            【填入頁尾文字】
         </p>
-    </section>
 
-
-    <!-- 我的作品 -->
-    <section id="works" class="section works-section">
-        <p class="section-label">MY CREATIONS</p>
-        <h2>My Works <span>♡</span></h2>
-
-        <div class="card-grid">
-
-            <div class="info-card work-card">
-                <div class="card-icon">💻</div>
-                <h3>Java Projects</h3>
-                <p>我的 Java 程式設計練習與學習成果。</p>
-            </div>
-
-            <div class="info-card work-card">
-                <div class="card-icon">🐍</div>
-                <h3>Python Projects</h3>
-                <p>Python 程式練習與資料分析作業。</p>
-            </div>
-
-            <div class="info-card work-card">
-                <div class="card-icon">📊</div>
-                <h3>School Projects</h3>
-                <p>課堂報告、簡報與學習紀錄。</p>
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- 每日鼓勵 -->
-    <section class="quote-section">
-        <p class="section-label">A LITTLE REMINDER</p>
-        <h2>Daily Quote ✧</h2>
-
-        <p id="quote">
-            You are doing better than you think. ♡
-        </p>
-
-        <button id="quoteBtn" class="main-btn">
-            Give Me A Quote ♡
-        </button>
-    </section>
-
-
-    <!-- 頁尾 -->
-    <footer>
-        <p>Made with ♡ and a little bit of magic.</p>
-        <p>© 2026 My Little World</p>
-        <p>Thank you for visiting! ✧</p>
     </footer>
 
+
+    <!-- 連結 JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
