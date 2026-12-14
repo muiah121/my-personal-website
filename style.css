@@ -1,213 +1,465 @@
 
-/* ===== 基本設定 ===== */
+
+/* =========================
+   1. 基本設定
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #fbf8f2;
+    --white: #fffefa;
+    --oat: #eee4d6;
+    --pink: #ead5dc;
+    --pink-light: #f7edf0;
+    --brown: #806b60;
+    --dark: #51443e;
+    --muted: #a39389;
+    --shadow: 0 8px 25px rgba(104, 79, 68, 0.08);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-    font-family: "Trebuchet MS", "Microsoft JhengHei", sans-serif;
-    background: #fffaff;
-    color: #63536f;
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
     line-height: 1.8;
 }
 
-/* ===== 導覽列 ===== */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================
+   2. 導覽列
+========================= */
+
 .navbar {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 254, 250, 0.94);
     position: sticky;
     top: 0;
     z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 8%;
-    background: rgba(255, 250, 255, 0.95);
-    box-shadow: 0 3px 15px #e9d9f255;
+    box-shadow: 0 2px 15px rgba(104, 79, 68, 0.05);
 }
 
 .logo {
-    color: #a17bbd;
     font-size: 22px;
-    font-weight: bold;
-    text-decoration: none;
+    font-weight: 800;
+    color: var(--brown);
+    letter-spacing: 1px;
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    gap: 27px;
 }
 
 .nav-links a {
-    color: #796888;
-    text-decoration: none;
+    font-size: 14px;
+    color: var(--brown);
     transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: #c08bdc;
+    color: #c58e9e;
 }
 
-/* ===== 首頁 ===== */
+
+/* =========================
+   3. 首頁
+========================= */
+
 .hero {
-    min-height: 650px;
-    padding: 90px 20px 50px;
+    min-height: 610px;
+    padding: 100px 20px 75px;
+    background:
+        radial-gradient(circle at 15% 20%, #f3e3e5 0, transparent 28%),
+        radial-gradient(circle at 85% 75%, #eee2d2 0, transparent 30%),
+        var(--cream);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #f4eaff, #fff0f8, #eee7ff);
+    position: relative;
+    overflow: hidden;
 }
 
-.welcome, .section-label {
-    color: #b18acb;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: bold;
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome {
+    color: #b68c99;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    color: #79618d;
-    margin: 15px 0;
-}
-
-.hero h1 span {
-    color: #c28fce;
+    font-size: clamp(30px, 5vw, 48px);
+    color: var(--brown);
+    margin-bottom: 15px;
+    line-height: 1.4;
 }
 
 .hero-text {
-    color: #8c7c98;
-    margin-bottom: 30px;
-}
-
-.hero-decoration {
-    font-size: 35px;
-    margin: 30px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
 }
 
 .main-btn {
     display: inline-block;
     border: none;
-    background: #c49bd9;
+    background: #d9b8c1;
     color: white;
     padding: 12px 28px;
     border-radius: 30px;
-    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
     cursor: pointer;
-    font-size: 15px;
     transition: 0.3s;
 }
 
 .main-btn:hover {
-    background: #a87ac4;
+    background: #c69ba8;
     transform: translateY(-3px);
 }
 
+.hero-decoration {
+    font-size: 25px;
+    margin: 35px 0 20px;
+    letter-spacing: 12px;
+}
+
 .clock-card {
-    margin-top: 30px;
-    padding: 15px 30px;
-    background: #ffffffb8;
-    border: 1px solid #eadcf3;
+    background: rgba(255, 254, 250, 0.85);
+    border: 1px solid #f0e7df;
     border-radius: 20px;
-    box-shadow: 0 5px 20px #d9c5e533;
+    padding: 18px 35px;
+    min-width: 250px;
+    box-shadow: var(--shadow);
+}
+
+.clock-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.clock-card h3 {
+    font-size: 14px;
+    color: var(--brown);
+    margin-top: 5px;
 }
 
 .clock-card h2 {
-    color: #a17bbd;
+    font-size: 25px;
+    color: #bd929f;
+    letter-spacing: 2px;
 }
 
-/* ===== 區塊共用 ===== */
+
+/* =========================
+   4. 區塊共用樣式
+========================= */
+
 .section {
-    padding: 85px 10%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 35px;
+}
+
+.section-label {
     text-align: center;
-}
-
-.section h2, .quote-section h2 {
-    color: #846b99;
-    font-size: 34px;
-    margin: 10px 0 35px;
-}
-
-.section h2 span {
-    color: #d8a9db;
-}
-
-/* ===== 個人介紹 ===== */
-.about-card {
-    max-width: 800px;
-    margin: auto;
-    padding: 35px;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    text-align: left;
-    background: white;
-    border-radius: 25px;
-    box-shadow: 0 8px 30px #dfcbe955;
-}
-
-.avatar {
-    min-width: 120px;
-    height: 120px;
-    display: grid;
-    place-items: center;
-    background: #f3e6fa;
-    border-radius: 50%;
-    font-size: 55px;
-}
-
-.about-card h3 {
-    color: #a17bbd;
-    margin-bottom: 10px;
-}
-
-/* ===== 卡片 ===== */
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    max-width: 850px;
-    margin: auto;
-}
-
-.info-card {
-    background: white;
-    padding: 30px 20px;
-    border-radius: 23px;
-    box-shadow: 0 5px 20px #dfcbe944;
-    transition: 0.3s;
-}
-
-.info-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 10px 25px #d4b6e966;
-}
-
-.card-icon {
-    font-size: 40px;
-    margin-bottom: 12px;
-}
-
-.info-card h3 {
-    color: #a17bbd;
+    color: #b68c99;
+    font-size: 12px;
+    letter-spacing: 4px;
     margin-bottom: 8px;
 }
 
-/* ===== 相簿 ===== */
+.section > h2,
+.quote-section h2 {
+    text-align: center;
+    font-size: 32px;
+    color: var(--brown);
+    margin-bottom: 38px;
+}
+
+.section h2 span {
+    color: #d3a8b5;
+}
+
+
+/* =========================
+   5. About Me
+========================= */
+
+.about-card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 38px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f1e9e1;
+}
+
+.avatar {
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--pink-light);
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+}
+
+.about-text h3 {
+    color: var(--brown);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.about-text p {
+    font-size: 14px;
+    color: #87776d;
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   6. Favorites
+========================= */
+
+.favorites-section {
+    max-width: 1200px;
+}
+
+.favorite-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.info-card {
+    background: var(--white);
+    border: 1px solid #f0e7df;
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.info-card > h3 {
+    color: var(--brown);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.info-card > p {
+    color: #87776d;
+    font-size: 14px;
+}
+
+.artist-intro h4,
+.recommended-songs h4 {
+    color: #a77d8b;
+    font-size: 17px;
+    margin: 18px 0 12px;
+}
+
+.artist-intro img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.artist-intro p {
+    font-size: 14px;
+    color: #87776d;
+}
+
+.recommended-songs {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee5df;
+}
+
+.song-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0e9e3;
+}
+
+.song-item:last-child {
+    border-bottom: none;
+}
+
+.song-item img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 13px;
+    flex-shrink: 0;
+}
+
+.song-info h5 {
+    color: var(--brown);
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.song-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.song-info a,
+.text-link {
+    display: inline-block;
+    color: #b47f90;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.song-info a:hover,
+.text-link:hover {
+    color: #8d5e6e;
+}
+
+.reading-card {
+    background: linear-gradient(145deg, #fffefa, #f8edf0);
+    min-height: 210px;
+}
+
+
+/* =========================
+   7. 小說推薦
+========================= */
+
+.reading-section {
+    background: #f7f0e9;
+    max-width: 100%;
+    padding-left: max(35px, calc((100% - 1030px) / 2));
+    padding-right: max(35px, calc((100% - 1030px) / 2));
+}
+
+.reading-intro {
+    max-width: 680px;
+    margin: -15px auto 35px;
+    text-align: center;
+    color: #87776d;
+    font-size: 14px;
+}
+
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.book-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--white);
+    border: 1px solid #f0e7df;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.book-cover {
+    width: 155px;
+    flex-shrink: 0;
+}
+
+.book-cover img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.book-info h3 {
+    color: var(--brown);
+    font-size: 21px;
+    margin: 7px 0 10px;
+}
+
+.book-info p {
+    font-size: 14px;
+    color: #87776d;
+    margin-bottom: 8px;
+}
+
+.book-tag {
+    display: inline-block;
+    color: #b47f90;
+    background: var(--pink-light);
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.book-author {
+    color: #ae8d80 !important;
+}
+
+
+/* =========================
+   8. Gallery
+========================= */
+
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-    max-width: 850px;
-    margin: auto;
 }
 
 .gallery-item {
-    min-height: 180px;
-    border-radius: 25px;
+    min-height: 190px;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -216,28 +468,83 @@ body {
 }
 
 .gallery-item:hover {
-    transform: scale(1.03);
+    transform: translateY(-6px);
 }
 
 .gallery-item span {
-    font-size: 45px;
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
-.gallery-one { background: #f4e3f5; }
-.gallery-two { background: #e8e7fa; }
-.gallery-three { background: #ffe9f1; }
-.gallery-four { background: #eee4ff; }
+.gallery-item p {
+    color: var(--brown);
+    font-size: 13px;
+}
+
+.gallery-one {
+    background: #f2e4e4;
+}
+
+.gallery-two {
+    background: #eee8dd;
+}
+
+.gallery-three {
+    background: #f4e9ec;
+}
+
+.gallery-four {
+    background: #e9e5e0;
+}
 
 .gallery-note {
-    margin-top: 20px;
-    color: #a18cae;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 25px;
 }
 
-/* ===== 每日語錄 ===== */
-.quote-section {
-    padding: 75px 20px;
+
+/* =========================
+   9. Works
+========================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.work-card {
     text-align: center;
-    background: linear-gradient(120deg, #f0e6ff, #ffedf6);
+    transition: 0.3s;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+}
+
+.work-card .card-icon {
+    font-size: 35px;
+}
+
+.work-card h3 {
+    font-size: 17px;
+}
+
+.work-card p {
+    font-size: 13px;
+}
+
+
+/* =========================
+   10. Daily Quote
+========================= */
+
+.quote-section {
+    text-align: center;
+    padding: 75px 20px;
+    background: #f1e5e5;
 }
 
 .quote-section h2 {
@@ -245,69 +552,128 @@ body {
 }
 
 #quote {
-    margin: 20px 0;
-    font-size: 18px;
-    color: #8a719d;
+    color: #927c79;
+    font-size: 16px;
+    margin-bottom: 25px;
 }
 
-/* ===== 頁尾 ===== */
+
+/* =========================
+   11. 頁尾
+========================= */
+
 footer {
-    padding: 30px;
+    background: #e9ded5;
     text-align: center;
-    background: #f5eafa;
-    color: #987eaa;
-    font-size: 13px;
+    padding: 28px 15px;
+    color: #89786e;
+    font-size: 12px;
 }
 
-/* ===== 手機版 ===== */
-@media (max-width: 600px) {
+footer p {
+    margin: 4px 0;
+}
+
+
+/* =========================
+   12. 手機版排版
+========================= */
+
+@media (max-width: 768px) {
+
     .navbar {
+        padding: 15px 5%;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding-top: 70px;
+    }
+
     .section {
-        padding: 60px 6%;
+        padding: 65px 20px;
     }
 
     .about-card {
         flex-direction: column;
         text-align: center;
+        padding: 28px 22px;
+    }
+
+    .favorite-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reading-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .book-card {
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .book-cover {
+        width: 115px;
+    }
+
+    .book-info h3 {
+        font-size: 17px;
+    }
+
+    .book-info p {
+        font-size: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .card-grid {
         grid-template-columns: 1fr;
     }
+}
 
-    .gallery-grid {
-        grid-template-columns: 1fr;
+@media (max-width: 430px) {
+
+    .song-item {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .song-item img {
+        width: 82px;
+        height: 82px;
+    }
+
+    .book-card {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .book-cover {
+        width: 95px;
+    }
+
+    .book-info h3 {
+        font-size: 15px;
+    }
+
+    .book-tag {
+        font-size: 9px;
     }
 }
 
-/* ===== 愛心動畫 ===== */
-.heart-pop {
-    position: fixed;
-    color: #e8a2cf;
-    font-size: 24px;
-    pointer-events: none;
-    z-index: 9999;
-    animation: heartFloat 1s ease-out forwards;
-}
-
-@keyframes heartFloat {
-    0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.5);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -100px) scale(1.5);
-    }
-}
