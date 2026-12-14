@@ -2,491 +2,716 @@
 
 
 
-<!DOCTYPE html>
-<html lang="zh-TW">
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keira | Personal Website</title>
 
-    <!-- 羊村的希望 -->
-    <title>自我介紹一下，我是一隻羊｜Personal Portfolio</title>
+    <style>
+        /* ===== 基本設定 ===== */
+        :root {
+            --cream: #fffaf3;
+            --oat: #eadbc8;
+            --brown: #806b5c;
+            --dark: #51443c;
+            --pink: #e9a5a5;
+            --light-pink: #f9e5e2;
+            --white: #ffffff;
+        }
 
-    <meta name="description" content="這裡是羊村大家庭，目前只有我一個人">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <!-- 連結 CSS -->
-    <link rel="stylesheet" href="style.css">
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--dark);
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== 導覽列 ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(255, 250, 243, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee1d4;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--brown);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d78686;
+        }
+
+        /* ===== 共用區塊 ===== */
+        section {
+            padding: 100px 25px;
+            scroll-margin-top: 65px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: var(--brown);
+            letter-spacing: 2px;
+        }
+
+        .section-title p {
+            color: #a9998c;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* ===== 首頁 ===== */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 25%, #f8e4df 0, transparent 25%),
+                var(--cream);
+        }
+
+        .hero {
+            max-width: 1000px;
+            width: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hello {
+            color: #c88f83;
+            letter-spacing: 3px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            color: var(--brown);
+            margin: 12px 0;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: normal;
+            color: #a88d7b;
+        }
+
+        .hero-description {
+            margin: 22px 0;
+            color: #89786c;
+        }
+
+        .main-button {
+            display: inline-block;
+            padding: 11px 27px;
+            background: var(--pink);
+            color: white;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .main-button:hover {
+            background: #d88c8c;
+            transform: translateY(-3px);
+        }
+
+        .profile {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: var(--light-pink);
+            border: 10px solid white;
+            box-shadow: 0 10px 35px #dfc9bb66;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 90px;
+            flex-shrink: 0;
+        }
+
+        /* ===== 關於我 ===== */
+        #about {
+            background: white;
+        }
+
+        .about-card {
+            background: var(--cream);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #eee2d7;
+            text-align: center;
+        }
+
+        .about-card p {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            color: #a17d70;
+        }
+
+        /* ===== 技能 ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #eee2d7;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px #dfc9bb55;
+        }
+
+        .skill-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--brown);
+        }
+
+        /* ===== 學習經歷 ===== */
+        #experience {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 750px;
+            margin: auto;
+            border-left: 2px solid var(--oat);
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            background: var(--cream);
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -39px;
+            top: 28px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--pink);
+            border: 3px solid white;
+        }
+
+        .timeline-item h3 {
+            color: var(--brown);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #89786c;
+        }
+
+        /* ===== 作品集 ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #eee2d7;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px #dfc9bb55;
+        }
+
+        .project-image {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            background: var(--light-pink);
+        }
+
+        .project-card:nth-child(2) .project-image {
+            background: #eee5d9;
+        }
+
+        .project-card:nth-child(3) .project-image {
+            background: #f6e9df;
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-content h3 {
+            color: var(--brown);
+            margin-bottom: 8px;
+        }
+
+        .project-content p {
+            font-size: 14px;
+            color: #89786c;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 4px 12px;
+            background: var(--light-pink);
+            color: #b47e78;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* ===== 興趣 ===== */
+        #interests {
+            background: white;
+        }
+
+        .interest-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .interest {
+            background: var(--cream);
+            border: 1px solid #eee2d7;
+            padding: 15px 25px;
+            border-radius: 30px;
+            color: var(--brown);
+        }
+
+        /* ===== 聯絡我 ===== */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            border: 1px solid #eee2d7;
+        }
+
+        .contact-card p {
+            margin: 10px 0;
+        }
+
+        .contact-card a {
+            color: #c78686;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== 頁尾 ===== */
+        footer {
+            background: #e9d9ca;
+            text-align: center;
+            padding: 22px;
+            color: #806b5c;
+            font-size: 13px;
+        }
+
+        /* ===== 滾動動畫 ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== 手機版 ===== */
+        @media (max-width: 700px) {
+            nav {
+                padding: 12px 18px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 25px;
+                padding-top: 80px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .profile {
+                width: 190px;
+                height: 190px;
+                font-size: 65px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- ================================= -->
-    <!-- 1. 導覽列 -->
-    <!-- ================================= -->
-
-    <header class="header">
-        <nav class="navbar">
-
-            <!-- 【自己填寫】網站左上角名稱 -->
-            <a href="#home" class="logo">羊村介紹</a>
+    <!-- 導覽列 -->
+    <header>
+        <nav>
+            <div class="logo">Keira.</div>
 
             <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
                 <li><a href="#about">關於我</a></li>
-                <li><a href="#skills">能力</a></li>
-                <li><a href="#experience">就學經歷</a></li>
-                <li><a href="#projects">專案</a></li>
-                <li><a href="#contact">【導覽文字】</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#experience">經歷</a></li>
+                <li><a href="#projects">作品</a></li>
+                <li><a href="#contact">聯絡</a></li>
             </ul>
-
         </nav>
     </header>
 
+    <!-- 首頁 -->
+    <section id="home">
+        <div class="hero">
+            <div class="hero-text">
+                <p class="hello">WELCOME TO MY WEBSITE</p>
+                <h1>Hi, I'm Keira.</h1>
+                <h2>Medical Informatics Student</h2>
 
-    <main>
-
-        <!-- ================================= -->
-        <!-- 2. 首頁 / 個人基本資料 -->
-        <!-- ================================= -->
-
-        <section id="home" class="hero section">
-
-            <div class="hero-content">
-
-                <!-- 【自己填寫】英文小標題 -->
-                <p class="hero-subtitle">
-                 解鎖一隻羊的無趣小事
-                </p>
-
-                <!-- 【自己填寫】姓名 -->
-                <h1>
-                    一隻羊
-                </h1>
-
-                <!-- 【自己填寫】簡短自我介紹 -->
                 <p class="hero-description">
-                   沒有甚麼特別的興趣，硬要說的話就是睡覺，第五人格，還有追星
+                    喜歡音樂、動漫、鋼琴與閱讀小說。
+                    <br>
+                    正在探索程式設計的世界，
+                    <br>
+                    期待透過每一次學習，累積更多可能。
                 </p>
 
-                <!-- 按鈕會連結到個人介紹 -->
-                <a href="#about" class="main-button">
-                    about me
-                </a>
-
+                <a href="#about" class="main-button">認識我 →</a>
             </div>
 
-            <div class="hero-image">
+            <div class="profile">🍓</div>
+        </div>
+    </section>
 
-                <!-- 【自己填寫】將照片放進 images 資料夾 -->
-                <!-- 把下面的檔名改成自己的照片檔名 -->
-                <img src="images/【照片檔名】.jpg"
-                     alt="【填入照片說明】">
-
+    <!-- 關於我 -->
+    <section id="about">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>關於我</p>
             </div>
 
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- 3. 個人介紹 -->
-        <!-- ================================= -->
-
-        <section id="about" class="section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    解鎖一隻羊的無趣小事
+            <div class="about-card">
+                <p>
+                    你好！我是 Keira，目前就讀於輔仁大學
+                    醫療資訊與創新學士學位學程。
+                    我喜歡音樂、動漫、鋼琴與閱讀小說，
+                    也對科技與資訊領域充滿好奇。
+                    目前正在學習 HTML、CSS、Java 和 Python，
+                    希望透過不同的課程與專案，
+                    慢慢累積自己的程式設計能力。
                 </p>
 
-                <h2>
-                    解鎖一隻羊的無趣小事
-                </h2>
+                <div class="contact-info">
+                    <p>🎓 輔仁大學｜醫療資訊與創新學士學位學程</p>
+                    <p>✉️ cherry.wu0202@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- 技能 -->
+    <section id="skills">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>My Skills</h2>
+                <p>目前正在學習的技能</p>
             </div>
 
-            <div class="about-content">
-
-                <div class="about-image">
-
-                    <!-- 【自己填寫】個人介紹區的照片 -->
-                    <img src="images/【照片檔名】.jpg"
-                         alt="【填入照片說明】">
-
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <p>網頁結構</p>
                 </div>
 
-                <div class="about-text">
-
-                    <!-- 【自己填寫】介紹標題 -->
-                    <h3>【填入小標題】</h3>
-
-                    <!-- 【自己填寫】自我介紹 -->
-                    <p>
-                         沒有甚麼特別的興趣，硬要說的話就是睡覺，第五人格，還有追星
-                    </p>
-
-                    <p>
-                        Hello！我是一隻羊，一個喜歡音樂、動漫與各種有趣事物的人。
-
-比起一成不變的生活，我更喜歡探索不同的事物。平常會聽 K-pop、看動漫、閱讀小說，也喜歡收藏喜愛的偶像小卡。
-
-目前正在接觸程式設計，期待未來能把自己的興趣與所學結合，創造出有趣又獨特的作品。
-                    </p>
-
-                    <!-- 【自己填寫】個人基本資料 -->
-                    <div class="personal-info">
-
-                        <p>
-                            <strong>IG：</strong>
-                            @wiunjk_22194
-                        </p>
-
-                        <p>
-                            <strong>Threads：</strong>
-                             @wiunjk_22194
-                        </p>
-
-                       
-                    </div>
-
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <p>網頁樣式設計</p>
                 </div>
 
+                <div class="skill-card">
+                    <div class="skill-icon">☕</div>
+                    <h3>Java</h3>
+                    <p>物件導向程式設計</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>基礎程式設計</p>
+                </div>
             </div>
+        </div>
+    </section>
 
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- 4. 技能展示 -->
-        <!-- 至少需要 3 個技能 -->
-        <!-- ================================= -->
-
-        <section id="skills" class="section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    my instere
-                </p>
-
-                <h2>
-                   我的興趣
-                </h2>
-
-            </div>
-
-            <div class="skills-container">
-
-                <!-- 技能 1 -->
-                <div class="skill-card">
-
-                    <h3>【填入技能名稱】</h3>
-
-                    <p>【填入技能說明】</p>
-
-                    <div class="skill-bar">
-                        <div class="skill-progress"
-                             style="width: 0%;"></div>
-                    </div>
-
-                </div>
-
-
-                <!-- 技能 2 -->
-                <div class="skill-card">
-
-                    <h3>【填入技能名稱】</h3>
-
-                    <p>【填入技能說明】</p>
-
-                    <div class="skill-bar">
-                        <div class="skill-progress"
-                             style="width: 0%;"></div>
-                    </div>
-
-                </div>
-
-
-                <!-- 技能 3 -->
-                <div class="skill-card">
-
-                    <h3>【填入技能名稱】</h3>
-
-                    <p>【填入技能說明】</p>
-
-                    <div class="skill-bar">
-                        <div class="skill-progress"
-                             style="width: 0%;"></div>
-                    </div>
-
-                </div>
-
-
-                <!-- 技能 4 -->
-                <div class="skill-card">
-
-                    <h3>【填入技能名稱】</h3>
-
-                    <p>【填入技能說明】</p>
-
-                    <div class="skill-bar">
-                        <div class="skill-progress"
-                             style="width: 0%;"></div>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- 5. 學習 / 工作經歷時間軸 -->
-        <!-- 至少需要 3 個事件 -->
-        <!-- ================================= -->
-
-        <section id="experience" class="section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    【填入英文小標題】
-                </p>
-
-                <h2>
-                    【填入經歷區塊標題】
-                </h2>
-
+    <!-- 學習經歷 -->
+    <section id="experience">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>My Experience</h2>
+                <p>學習歷程</p>
             </div>
 
             <div class="timeline">
-
-                <!-- 經歷 1 -->
                 <div class="timeline-item">
-
-                    <span class="timeline-date">
-                        中和高中
-                    </span>
-
-                    <div class="timeline-content">
-
-                        <h3>輔仁大學 </h3>
-
-                        <p>
-                            從高中累死累活考上大學，結果根本不喜歡上大學
-                        </p>
-
-                    </div>
-
+                    <h3>Java 物件導向程式設計</h3>
+                    <p>
+                        學習 Java 類別、物件、建構子、
+                        封裝與繼承等物件導向概念。
+                    </p>
                 </div>
 
-
-                <!-- 經歷 2 -->
                 <div class="timeline-item">
-
-                    <span class="timeline-date">
-                        2026 9.15
-                    </span>
-
-                    <div class="timeline-content">
-
-                        <h3>泰瑞莎補習打工</h3>
-
-                        <p>
-                            小朋友的作業有夠難改
-                        </p>
-
-                    </div>
-
+                    <h3>Linux Shell 與 Wireshark</h3>
+                    <p>
+                        練習 Linux 指令與 Shell Script，
+                        並使用 Wireshark 觀察網路封包。
+                    </p>
                 </div>
 
-
-                <!-- 經歷 3 -->
                 <div class="timeline-item">
+                    <h3>製作個人 GitHub 網站</h3>
+                    <p>
+                        使用 HTML、CSS 製作個人網站，
+                        並學習 Git 與 GitHub 的版本管理。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    <span class="timeline-date">
-                        【填入年份或日期】
-                    </span>
+    <!-- 作品集 -->
+    <section id="projects">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>My Portfolio</h2>
+                <p>學習作品</p>
+            </div>
 
-                    <div class="timeline-content">
+            <div class="project-grid">
 
-                        <h3>【填入經歷名稱】</h3>
-
+                <div class="project-card">
+                    <div class="project-image">💻</div>
+                    <div class="project-content">
+                        <h3>個人簡歷網站</h3>
                         <p>
-                            【填入這段經歷的內容】
+                            使用 HTML、CSS 製作個人網站，
+                            展示自我介紹、技能與學習歷程。
                         </p>
-
+                        <span class="tag">HTML / CSS</span>
                     </div>
+                </div>
 
+                <div class="project-card">
+                    <div class="project-image">☕</div>
+                    <div class="project-content">
+                        <h3>Java 程式設計作業</h3>
+                        <p>
+                            透過程式練習學習類別、
+                            物件、陣列與物件導向概念。
+                        </p>
+                        <span class="tag">Java</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🔍</div>
+                    <div class="project-content">
+                        <h3>Linux 與 Wireshark</h3>
+                        <p>
+                            練習 Linux Shell 指令，
+                            並透過 Wireshark 觀察 HTTP 封包。
+                        </p>
+                        <span class="tag">Linux / Wireshark</span>
+                    </div>
                 </div>
 
             </div>
+        </div>
+    </section>
 
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- 6. 作品集 -->
-        <!-- 至少需要 3 個作品 -->
-        <!-- ================================= -->
-
-        <section id="projects" class="section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    【填入英文小標題】
-                </p>
-
-                <h2>
-                    【填入作品區塊標題】
-                </h2>
-
+    <!-- 興趣 -->
+    <section id="interests">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>My Interests</h2>
+                <p>生活中的小小喜好</p>
             </div>
 
-            <div class="projects-container">
+            <div class="interest-box">
+                <div class="interest">🎵 音樂</div>
+                <div class="interest">🎹 鋼琴</div>
+                <div class="interest">🌸 動漫</div>
+                <div class="interest">📖 小說</div>
+                <div class="interest">🍓 甜點</div>
+            </div>
+        </div>
+    </section>
 
-
-                <!-- 作品 1 -->
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <!-- 【自己填寫】作品圖片 -->
-                        <img src="images/【作品圖片檔名】.jpg"
-                             alt="【填入圖片說明】">
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>【填入作品名稱】</h3>
-
-                        <p>
-                            【填入作品介紹】
-                        </p>
-
-                        <a href="【填入作品網址】"
-                           target="_blank">
-                            【填入連結文字】
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- 作品 2 -->
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/【作品圖片檔名】.jpg"
-                             alt="【填入圖片說明】">
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>【填入作品名稱】</h3>
-
-                        <p>
-                            【填入作品介紹】
-                        </p>
-
-                        <a href="【填入作品網址】"
-                           target="_blank">
-                            【填入連結文字】
-                        </a>
-
-                    </div>
-
-                </article>
-
-
-                <!-- 作品 3 -->
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/【作品圖片檔名】.jpg"
-                             alt="【填入圖片說明】">
-
-                    </div>
-
-                    <div class="project-info">
-
-                        <h3>【填入作品名稱】</h3>
-
-                        <p>
-                            【填入作品介紹】
-                        </p>
-
-                        <a href="【填入作品網址】"
-                           target="_blank">
-                            【填入連結文字】
-                        </a>
-
-                    </div>
-
-                </article>
-
+    <!-- 聯絡我 -->
+    <section id="contact">
+        <div class="container reveal">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+                <p>歡迎與我聯絡</p>
             </div>
 
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- 7. 聯絡方式 -->
-        <!-- ================================= -->
-
-        <section id="contact" class="section">
-
-            <div class="section-heading">
-
-                <p class="section-label">
-                    【填入英文小標題】
+            <div class="contact-card">
+                <p>✉️ Email：
+                    <a href="mailto:cherry.wu0202@gmail.com">
+                        cherry.wu0202@gmail.com
+                    </a>
                 </p>
 
-                <h2>
-                    【填入聯絡區塊標題】
-                </h2>
-
+                <p>📷 Instagram：
+                    <a href="https://www.instagram.com/wiunjk_22194/"
+                       target="_blank">
+                        @wiunjk_22194
+                    </a>
+                </p>
             </div>
+        </div>
+    </section>
 
-            <div class="contact-content">
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 Keira's Personal Website 🍓</p>
+        <p>Made with love and creativity.</p>
+    </footer>
 
-                <p>
-                    【填入聯絡說明】
-                </p>
+    <!-- JavaScript：滾動顯示動畫 -->
+    <script>
+        const revealElements = document.querySelectorAll(".reveal");
 
-                <!-- 【自己填寫】Email -->
-                <a href="mailto:【填入Email】"
-                   class="contact-link">
-                    【填入顯示文字】
-                </a>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
 
-                <!-- 【自己填寫】其他聯絡方式 -->
-                <p>
-                    【填入其他聯絡資訊】
-                </p>
+        revealElements.forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
 
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- ================================= -->
-    <!-- 8. 頁尾 -->
-    <!-- ================================= -->
-
-    <footer class="footer">
-
-        <p>
-            【填入頁尾文字】
-        </p>
+</body>
+</html>
 
     </footer>
 
