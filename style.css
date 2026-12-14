@@ -1,0 +1,313 @@
+
+/* ===== 基本設定 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Trebuchet MS", "Microsoft JhengHei", sans-serif;
+    background: #fffaff;
+    color: #63536f;
+    line-height: 1.8;
+}
+
+/* ===== 導覽列 ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: rgba(255, 250, 255, 0.95);
+    box-shadow: 0 3px 15px #e9d9f255;
+}
+
+.logo {
+    color: #a17bbd;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #796888;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #c08bdc;
+}
+
+/* ===== 首頁 ===== */
+.hero {
+    min-height: 650px;
+    padding: 90px 20px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #f4eaff, #fff0f8, #eee7ff);
+}
+
+.welcome, .section-label {
+    color: #b18acb;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: #79618d;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #c28fce;
+}
+
+.hero-text {
+    color: #8c7c98;
+    margin-bottom: 30px;
+}
+
+.hero-decoration {
+    font-size: 35px;
+    margin: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    border: none;
+    background: #c49bd9;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #a87ac4;
+    transform: translateY(-3px);
+}
+
+.clock-card {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #ffffffb8;
+    border: 1px solid #eadcf3;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #d9c5e533;
+}
+
+.clock-card h2 {
+    color: #a17bbd;
+}
+
+/* ===== 區塊共用 ===== */
+.section {
+    padding: 85px 10%;
+    text-align: center;
+}
+
+.section h2, .quote-section h2 {
+    color: #846b99;
+    font-size: 34px;
+    margin: 10px 0 35px;
+}
+
+.section h2 span {
+    color: #d8a9db;
+}
+
+/* ===== 個人介紹 ===== */
+.about-card {
+    max-width: 800px;
+    margin: auto;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    text-align: left;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #dfcbe955;
+}
+
+.avatar {
+    min-width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    background: #f3e6fa;
+    border-radius: 50%;
+    font-size: 55px;
+}
+
+.about-card h3 {
+    color: #a17bbd;
+    margin-bottom: 10px;
+}
+
+/* ===== 卡片 ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.info-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 23px;
+    box-shadow: 0 5px 20px #dfcbe944;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #d4b6e966;
+}
+
+.card-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    color: #a17bbd;
+    margin-bottom: 8px;
+}
+
+/* ===== 相簿 ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.gallery-item {
+    min-height: 180px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+.gallery-item span {
+    font-size: 45px;
+}
+
+.gallery-one { background: #f4e3f5; }
+.gallery-two { background: #e8e7fa; }
+.gallery-three { background: #ffe9f1; }
+.gallery-four { background: #eee4ff; }
+
+.gallery-note {
+    margin-top: 20px;
+    color: #a18cae;
+}
+
+/* ===== 每日語錄 ===== */
+.quote-section {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #f0e6ff, #ffedf6);
+}
+
+.quote-section h2 {
+    margin-bottom: 15px;
+}
+
+#quote {
+    margin: 20px 0;
+    font-size: 18px;
+    color: #8a719d;
+}
+
+/* ===== 頁尾 ===== */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #f5eafa;
+    color: #987eaa;
+    font-size: 13px;
+}
+
+/* ===== 手機版 ===== */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .about-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== 愛心動畫 ===== */
+.heart-pop {
+    position: fixed;
+    color: #e8a2cf;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: heartFloat 1s ease-out forwards;
+}
+
+@keyframes heartFloat {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100px) scale(1.5);
+    }
+}
