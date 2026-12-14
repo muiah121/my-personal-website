@@ -1,748 +1,19 @@
 
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Keira | My Personal Website</title>
-
-<style>
-:root {
-    --cream: #fffaf3;
-    --oat: #eadbc8;
-    --brown: #806b5c;
-    --dark: #51443c;
-    --pink: #e9a5a5;
-    --strawberry: #d98791;
-    --milk-pink: #f9e5e2;
-    --soft-pink: #fff0ef;
-    --white: #ffffff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.8;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font-family: inherit;
-}
-
-/* 導覽列 */
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(255,250,243,.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #eee1d4;
-}
-
-nav {
-    max-width: 1100px;
-    margin: auto;
-    padding: 16px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--brown);
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 23px;
-    list-style: none;
-    font-size: 14px;
-}
-
-.nav-links a:hover {
-    color: var(--strawberry);
-}
-
-/* 共用區塊 */
-section {
-    padding: 100px 25px;
-    scroll-margin-top: 65px;
-}
-
-.container {
-    max-width: 1000px;
-    margin: auto;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-    color: var(--brown);
-    letter-spacing: 2px;
-}
-
-.section-title p {
-    color: #a9998c;
-    font-size: 14px;
-    margin-top: 5px;
-}
-
-/* 首頁 */
-#home {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    background:
-        radial-gradient(circle at 85% 25%, #f8e4df 0, transparent 25%),
-        var(--cream);
-}
-
-.hero {
-    max-width: 1000px;
-    width: 100%;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-}
-
-.hero-text {
-    flex: 1;
-}
-
-.hello {
-    color: #c88f83;
-    letter-spacing: 3px;
-    font-size: 14px;
-}
-
-.hero h1 {
-    font-size: 58px;
-    color: var(--brown);
-    margin: 12px 0;
-}
-
-.hero h2 {
-    font-size: 22px;
-    font-weight: normal;
-    color: #a88d7b;
-}
-
-.hero-description {
-    margin: 22px 0;
-    color: #89786c;
-}
-
-.main-button {
-    display: inline-block;
-    padding: 11px 27px;
-    background: var(--pink);
-    color: white;
-    border-radius: 30px;
-    transition: .3s;
-}
-
-.main-button:hover {
-    background: var(--strawberry);
-    transform: translateY(-3px);
-}
-
-.profile {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: var(--milk-pink);
-    border: 10px solid white;
-    box-shadow: 0 10px 35px #dfc9bb66;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 90px;
-    flex-shrink: 0;
-}
-
-/* 關於我 */
-#about,
-#experience,
-#interests {
-    background: white;
-}
-
-.about-card {
-    background: var(--cream);
-    padding: 35px;
-    border-radius: 20px;
-    border: 1px solid #eee2d7;
-    text-align: center;
-}
-
-.about-card p {
-    max-width: 700px;
-    margin: auto;
-}
-
-.contact-info {
-    margin-top: 20px;
-    color: #a17d70;
-}
-
-/* 技能 */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.skill-card {
-    background: white;
-    padding: 25px 15px;
-    border-radius: 16px;
-    text-align: center;
-    border: 1px solid #eee2d7;
-    transition: .3s;
-}
-
-.skill-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px #dfc9bb55;
-}
-
-.skill-icon {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.skill-card h3 {
-    color: var(--brown);
-}
-
-/* 學習經歷 */
-.timeline {
-    max-width: 750px;
-    margin: auto;
-    border-left: 2px solid var(--oat);
-    padding-left: 30px;
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 35px;
-    background: var(--cream);
-    padding: 22px;
-    border-radius: 14px;
-}
-
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -39px;
-    top: 28px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--pink);
-    border: 3px solid white;
-}
-
-.timeline-item h3 {
-    color: var(--brown);
-    margin-bottom: 5px;
-}
-
-.timeline-item p {
-    color: #89786c;
-}
-
-/* 作品集 */
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.project-card {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #eee2d7;
-    transition: .3s;
-}
-
-.project-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px #dfc9bb55;
-}
-
-.project-image {
-    height: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 48px;
-    background: var(--milk-pink);
-}
-
-.project-card:nth-child(2) .project-image {
-    background: #eee5d9;
-}
-
-.project-card:nth-child(3) .project-image {
-    background: #f6e9df;
-}
-
-.project-content {
-    padding: 22px;
-}
-
-.project-content h3 {
-    color: var(--brown);
-    margin-bottom: 8px;
-}
-
-.project-content p {
-    font-size: 14px;
-    color: #89786c;
-}
-
-.tag {
-    display: inline-block;
-    margin-top: 13px;
-    padding: 4px 12px;
-    background: var(--milk-pink);
-    color: #b47e78;
-    border-radius: 20px;
-    font-size: 12px;
-}
-
-/* 興趣按鈕 */
-.interest-box {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.interest {
-    background: var(--cream);
-    border: 1px solid #eee2d7;
-    padding: 18px 30px;
-    border-radius: 40px;
-    color: var(--brown);
-    font-size: 19px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.interest:hover {
-    background: var(--milk-pink);
-    color: var(--strawberry);
-    transform: translateY(-6px);
-    box-shadow: 0 8px 20px #dfc9bb55;
-}
-
-/* 彈出視窗 */
-.interest-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(65,50,43,.5);
-    z-index: 200;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.interest-modal.active {
-    display: flex;
-}
-
-.interest-modal-content {
-    background: var(--cream);
-    width: 100%;
-    max-width: 650px;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 40px 30px;
-    border-radius: 25px;
-    text-align: center;
-    position: relative;
-    animation: popUp .3s ease;
-    border: 1px solid #eee2d7;
-}
-
-.modal-icon {
-    font-size: 48px;
-    margin-bottom: 10px;
-}
-
-.interest-modal-content h2 {
-    color: var(--brown);
-    margin-bottom: 10px;
-}
-
-.modal-intro {
-    color: #89786c;
-    margin-bottom: 22px;
-}
-
-.close-button {
-    position: absolute;
-    right: 18px;
-    top: 10px;
-    border: none;
-    background: none;
-    font-size: 30px;
-    color: #a88d7b;
-    cursor: pointer;
-}
-
-.close-button:hover {
-    color: var(--strawberry);
-}
-
-/* 推薦卡片 */
-.recommendation {
-    background: white;
-    border: 1px solid #eee2d7;
-    border-radius: 17px;
-    padding: 20px;
-    margin-top: 15px;
-    text-align: left;
-}
-
-.recommendation h3 {
-    color: var(--brown);
-    margin-bottom: 7px;
-}
-
-.recommendation p {
-    color: #89786c;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.recommendation a {
-    display: inline-block;
-    margin-top: 12px;
-    color: var(--strawberry);
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.recommendation a:hover {
-    text-decoration: underline;
-}
-
-.recommend-label {
-    display: inline-block;
-    background: var(--milk-pink);
-    color: #b47e78;
-    padding: 3px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-/* 草莓牛奶音樂卡片 */
-.music-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px;
-    margin-top: 18px;
-    background: linear-gradient(135deg, #f8dadd, #f5c7cd);
-    color: var(--brown);
-    border: 1px solid #efc3c8;
-    border-radius: 18px;
-    text-align: left;
-    box-shadow: 0 5px 15px #d99da333;
-}
-
-.music-cover {
-    width: 125px;
-    height: 125px;
-    object-fit: cover;
-    border-radius: 13px;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px #a36e7650;
-}
-
-.music-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.music-info h3 {
-    color: #704d50;
-    font-size: 18px;
-    margin-bottom: 3px;
-}
-
-.music-info .artist {
-    color: #9a6c70;
-    font-size: 14px;
-}
-
-.music-caption {
-    color: #86666a;
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.music-link {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 6px 15px;
-    border-radius: 25px;
-    background: #fff7f5;
-    color: #b56f79;
-    font-size: 13px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.music-link:hover {
-    background: white;
-    transform: translateY(-2px);
-}
-
-.music-decoration {
-    color: #fff8f6;
-    font-size: 20px;
-}
-
-/* 小說卡片 */
-.book-card {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 18px;
-    margin-top: 18px;
-    background: white;
-    border: 1px solid #eee2d7;
-    border-radius: 17px;
-    text-align: left;
-}
-
-.book-cover {
-    width: 115px;
-    min-width: 115px;
-    height: 155px;
-    background: linear-gradient(145deg, #e9b7ad, #c98283);
-    color: white;
-    border-radius: 7px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    box-shadow: 3px 4px 8px #00000018;
-}
-
-.book-cover span {
-    font-size: 30px;
-}
-
-.book-cover p {
-    color: white;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.second-book {
-    background: linear-gradient(145deg, #aaa5b5, #77758c);
-}
-
-.book-info {
-    flex: 1;
-}
-
-.book-info h3 {
-    color: var(--brown);
-    font-size: 17px;
-    margin: 5px 0;
-}
-
-.book-info p {
-    color: #89786c;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.book-info a {
-    display: inline-block;
-    margin-top: 10px;
-    color: var(--strawberry);
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* 聯絡我 */
-#contact {
-    text-align: center;
-}
-
-.contact-card {
-    background: white;
-    padding: 40px 20px;
-    border-radius: 20px;
-    border: 1px solid #eee2d7;
-}
-
-.contact-card p {
-    margin: 10px 0;
-}
-
-.contact-card a {
-    color: var(--strawberry);
-}
-
-.contact-card a:hover {
-    text-decoration: underline;
-}
-
-/* 頁尾 */
-footer {
-    background: #e9d9ca;
-    text-align: center;
-    padding: 22px;
-    color: var(--brown);
-    font-size: 13px;
-}
-
-/* 滾動動畫 */
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: all .8s ease;
-}
-
-.reveal.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@keyframes popUp {
-    from {
-        opacity: 0;
-        transform: translateY(15px) scale(.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* 手機版 */
-@media (max-width: 700px) {
-    nav {
-        padding: 12px 15px;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 25px;
-        padding-top: 100px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .profile {
-        width: 190px;
-        height: 190px;
-        font-size: 65px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 80px 20px;
-    }
-
-    .interest-modal-content {
-        padding: 40px 18px 25px;
-    }
-
-    .music-card,
-    .book-card {
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .music-cover {
-        width: 90px;
-        height: 90px;
-    }
-
-    .music-info h3,
-    .book-info h3 {
-        font-size: 14px;
-    }
-
-    .book-cover {
-        width: 85px;
-        min-width: 85px;
-        height: 125px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keira 的個人網站，分享學習歷程、作品與生活興趣。">
+  <title>Keira | Personal Website</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-<!-- 導覽列 -->
-<header>
-<nav>
-    <div class="logo">Keira.</div>
-    <ul class="nav-links">
+  <header>
+    <nav>
+      <div class="logo">Keira.</div>
+      <ul class="nav-links">
         <li><a href="#home">首頁</a></li>
         <li><a href="#about">關於我</a></li>
         <li><a href="#skills">技能</a></li>
@@ -750,458 +21,210 @@ footer {
         <li><a href="#projects">作品</a></li>
         <li><a href="#interests">興趣</a></li>
         <li><a href="#contact">聯絡</a></li>
-    </ul>
-</nav>
-</header>
+      </ul>
+    </nav>
+  </header>
 
-<!-- 首頁 -->
-<section id="home">
-<div class="hero">
-    <div class="hero-text">
-        <p class="hello">WELCOME TO MY WEBSITE</p>
-        <h1>Hi, I'm Keira.</h1>
-        <h2>Medical Informatics Student</h2>
-        <p class="hero-description">
-            喜歡音樂、動漫、鋼琴與閱讀小說。
-            <br>
-            正在探索程式設計的世界，
-            <br>
+  <main>
+    <!-- 首頁 -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="hello">WELCOME TO MY WEBSITE</p>
+          <h1>Hi, I'm Keira.</h1>
+          <h2>Medical Informatics Student</h2>
+          <p class="hero-description">
+            喜歡音樂、動漫、鋼琴與閱讀小說。<br>
+            正在探索程式設計的世界，<br>
             期待透過每一次學習，累積更多可能。
-        </p>
-        <a href="#about" class="main-button">認識我 →</a>
-    </div>
-    <div class="profile">🍓</div>
-</div>
-</section>
+          </p>
+          <a href="#about" class="main-button">認識我 →</a>
+        </div>
+        <div class="profile" aria-label="草莓插圖">🍓</div>
+      </div>
+    </section>
 
-<!-- 關於我 -->
-<section id="about">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>About Me</h2>
-        <p>關於我</p>
-    </div>
-
-    <div class="about-card">
-        <p>
-            你好！我是 Keira，目前就讀於輔仁大學
-            醫療資訊與創新學士學位學程。
-            我喜歡音樂、動漫、鋼琴與閱讀小說，
-            也對科技與資訊領域充滿好奇。
-            目前正在學習 HTML、CSS、Java 和 Python，
-            希望透過不同的課程與專案，
+    <!-- 關於我 -->
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>About Me</h2>
+          <p>關於我</p>
+        </div>
+        <div class="about-card">
+          <p>
+            你好！我是 Keira，目前就讀於輔仁大學醫療資訊與創新學士學位學程。
+            我喜歡音樂、動漫、鋼琴與閱讀小說，也對科技與資訊領域充滿好奇。
+            目前正在學習 HTML、CSS、Java 和 Python，希望透過不同的課程與專案，
             慢慢累積自己的程式設計能力。
-        </p>
-
-        <div class="contact-info">
+          </p>
+          <div class="contact-info">
             <p>🎓 輔仁大學｜醫療資訊與創新學士學位學程</p>
             <p>✉️ cherry.wu0202@gmail.com</p>
+          </div>
         </div>
-    </div>
-</div>
-</section>
+      </div>
+    </section>
 
-<!-- 技能 -->
-<section id="skills">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>My Skills</h2>
-        <p>目前正在學習的技能</p>
-    </div>
-
-    <div class="skills-grid">
-        <div class="skill-card">
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>My Skills</h2>
+          <p>目前正在學習的技能</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card">
             <div class="skill-icon">🌐</div>
             <h3>HTML</h3>
             <p>網頁結構</p>
-        </div>
-        <div class="skill-card">
+          </div>
+          <div class="skill-card">
             <div class="skill-icon">🎨</div>
             <h3>CSS</h3>
             <p>網頁樣式設計</p>
-        </div>
-        <div class="skill-card">
+          </div>
+          <div class="skill-card">
             <div class="skill-icon">☕</div>
             <h3>Java</h3>
             <p>物件導向程式設計</p>
-        </div>
-        <div class="skill-card">
+          </div>
+          <div class="skill-card">
             <div class="skill-icon">🐍</div>
             <h3>Python</h3>
             <p>基礎程式設計</p>
+          </div>
         </div>
-    </div>
-</div>
-</section>
+      </div>
+    </section>
 
-<!-- 學習經歷 -->
-<section id="experience">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>My Experience</h2>
-        <p>學習歷程</p>
-    </div>
-
-    <div class="timeline">
-        <div class="timeline-item">
+    <!-- 學習經歷 -->
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>My Experience</h2>
+          <p>學習歷程</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
             <h3>Java 物件導向程式設計</h3>
-            <p>
-                學習 Java 類別、物件、建構子、
-                封裝與繼承等物件導向概念。
-            </p>
-        </div>
-
-        <div class="timeline-item">
+            <p>學習 Java 類別、物件、建構子、封裝與繼承等物件導向概念。</p>
+          </div>
+          <div class="timeline-item">
             <h3>Linux Shell 與 Wireshark</h3>
-            <p>
-                練習 Linux 指令與 Shell Script，
-                並使用 Wireshark 觀察網路封包。
-            </p>
-        </div>
-
-        <div class="timeline-item">
+            <p>練習 Linux 指令與 Shell Script，並使用 Wireshark 觀察網路封包。</p>
+          </div>
+          <div class="timeline-item">
             <h3>製作個人 GitHub 網站</h3>
-            <p>
-                使用 HTML、CSS 製作個人網站，
-                並學習 Git 與 GitHub 的版本管理。
-            </p>
+            <p>使用 HTML、CSS 製作個人網站，並學習 Git 與 GitHub 的版本管理。</p>
+          </div>
         </div>
-    </div>
-</div>
-</section>
+      </div>
+    </section>
 
-<!-- 作品集 -->
-<section id="projects">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>My Portfolio</h2>
-        <p>學習作品</p>
-    </div>
-
-    <div class="project-grid">
-        <div class="project-card">
+    <!-- 作品集 -->
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>My Portfolio</h2>
+          <p>學習作品</p>
+        </div>
+        <div class="project-grid">
+          <div class="project-card">
             <div class="project-image">💻</div>
             <div class="project-content">
-                <h3>個人簡歷網站</h3>
-                <p>使用 HTML、CSS 製作個人網站，展示自我介紹、技能與學習歷程。</p>
-                <span class="tag">HTML / CSS</span>
+              <h3>個人簡歷網站</h3>
+              <p>使用 HTML、CSS 製作個人網站，展示自我介紹、技能與學習歷程。</p>
+              <span class="tag">HTML / CSS</span>
             </div>
-        </div>
-
-        <div class="project-card">
+          </div>
+          <div class="project-card">
             <div class="project-image">☕</div>
             <div class="project-content">
-                <h3>Java 程式設計作業</h3>
-                <p>透過程式練習學習類別、物件、陣列與物件導向概念。</p>
-                <span class="tag">Java</span>
+              <h3>Java 程式設計作業</h3>
+              <p>透過程式練習學習類別、物件、陣列與物件導向概念。</p>
+              <span class="tag">Java</span>
             </div>
-        </div>
-
-        <div class="project-card">
+          </div>
+          <div class="project-card">
             <div class="project-image">🔍</div>
             <div class="project-content">
-                <h3>Linux 與 Wireshark</h3>
-                <p>練習 Linux Shell 指令，並透過 Wireshark 觀察 HTTP 封包。</p>
-                <span class="tag">Linux / Wireshark</span>
+              <h3>Linux 與 Wireshark</h3>
+              <p>練習 Linux Shell 指令，並透過 Wireshark 觀察 HTTP 封包。</p>
+              <span class="tag">Linux / Wireshark</span>
             </div>
+          </div>
         </div>
-    </div>
-</div>
-</section>
+      </div>
+    </section>
 
-<!-- 興趣 -->
-<section id="interests">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>My Interests</h2>
-        <p>Click to explore my little world ♡</p>
-    </div>
+    <!-- 興趣 -->
+    <section id="interests">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>My Interests</h2>
+          <p>Click to explore my little world ♡</p>
+        </div>
+        <div class="interest-box">
+          <button class="interest" type="button" data-interest="music">🎵 音樂</button>
+          <button class="interest" type="button" data-interest="piano">🎹 鋼琴</button>
+          <button class="interest" type="button" data-interest="anime">🌸 動漫</button>
+          <button class="interest" type="button" data-interest="novel">📖 小說</button>
+          <button class="interest" type="button" data-interest="dessert">🍓 甜點</button>
+        </div>
+      </div>
+    </section>
 
-    <div class="interest-box">
-        <button class="interest" onclick="showInterest('music')">🎵 音樂</button>
-        <button class="interest" onclick="showInterest('piano')">🎹 鋼琴</button>
-        <button class="interest" onclick="showInterest('anime')">🌸 動漫</button>
-        <button class="interest" onclick="showInterest('novel')">📖 小說</button>
-        <button class="interest" onclick="showInterest('dessert')">🍓 甜點</button>
-    </div>
-</div>
-</section>
-
-<!-- 興趣內容視窗 -->
-<div class="interest-modal" id="interestModal">
-    <div class="interest-modal-content">
-        <button class="close-button" onclick="closeInterest()" aria-label="關閉">×</button>
-        <div id="interestIcon" class="modal-icon"></div>
+    <!-- 興趣彈出視窗 -->
+    <div class="interest-modal" id="interestModal" aria-hidden="true">
+      <div class="interest-modal-content"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="interestTitle">
+        <button class="close-button" id="closeModal"
+                type="button" aria-label="關閉視窗">×</button>
+        <div class="modal-icon" id="interestIcon"></div>
         <h2 id="interestTitle"></h2>
-        <p id="interestDescription" class="modal-intro"></p>
+        <p class="modal-intro" id="interestDescription"></p>
         <div id="interestDetails"></div>
-    </div>
-</div>
-
-<!-- 聯絡我 -->
-<section id="contact">
-<div class="container reveal">
-    <div class="section-title">
-        <h2>Contact Me</h2>
-        <p>歡迎與我聯絡</p>
+      </div>
     </div>
 
-    <div class="contact-card">
-        <p>
+    <!-- 聯絡我 -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="section-title">
+          <h2>Contact Me</h2>
+          <p>歡迎與我聯絡</p>
+        </div>
+        <div class="contact-card">
+          <p>
             ✉️ Email：
             <a href="mailto:cherry.wu0202@gmail.com">
-                cherry.wu0202@gmail.com
+              cherry.wu0202@gmail.com
             </a>
-        </p>
-
-        <p>
+          </p>
+          <p>
             📷 Instagram：
             <a href="https://www.instagram.com/wiunjk_22194/"
                target="_blank" rel="noopener noreferrer">
-                @wiunjk_22194
+              @wiunjk_22194
             </a>
-        </p>
-    </div>
-</div>
-</section>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
+  <footer>
     <p>© 2026 Keira's Personal Website 🍓</p>
     <p>Made with love and creativity.</p>
-</footer>
-
-<script>
-/* 興趣推薦資料 */
-const interestData = {
-
-    music: {
-        icon: "🎵",
-        title: "PLAVE Music",
-        description: "Welcome to my little music collection ♡",
-        details: `
-            <div class="music-card">
-                <img class="music-cover"
-                     src="https://img.youtube.com/vi/EnQ9jSUCGQA/hqdefault.jpg"
-                     alt="PLAVE Wait for you 封面">
-
-                <div class="music-info">
-                    <h3>기다릴게 (Wait for you)</h3>
-                    <p class="artist">PLAVE · 出道曲</p>
-                    <p class="music-caption">
-                        溫柔又充滿情感的旋律，是我很喜歡的 PLAVE 歌曲。
-                    </p>
-                    <a class="music-link"
-                       href="https://www.youtube.com/results?search_query=PLAVE+기다릴게+official+MV"
-                       target="_blank" rel="noopener noreferrer">
-                        ▶ 觀看官方 MV
-                    </a>
-                </div>
-                <span class="music-decoration">♡</span>
-            </div>
-
-            <div class="music-card">
-                <img class="music-cover"
-                     src="https://img.youtube.com/vi/c_yCRwh97U8/hqdefault.jpg"
-                     alt="PLAVE The 6th Summer 封面">
-
-                <div class="music-info">
-                    <h3>The 6th Summer (여섯 번째 여름)</h3>
-                    <p class="artist">PLAVE · 六夏</p>
-                    <p class="music-caption">
-                        充滿青春與夏日氣息，旋律和歌詞都很有感染力。
-                    </p>
-                    <a class="music-link"
-                       href="https://www.youtube.com/results?search_query=PLAVE+The+6th+Summer+official+MV"
-                       target="_blank" rel="noopener noreferrer">
-                        ▶ 觀看官方 MV
-                    </a>
-                </div>
-                <span class="music-decoration">♡</span>
-            </div>
-        `
-    },
-
-    piano: {
-        icon: "🎹",
-        title: "Piano 鋼琴",
-        description: "用琴鍵記錄喜歡的旋律 ♡",
-        details: `
-            <div class="recommendation">
-                <h3>My Piano Journey</h3>
-                <p>
-                    我喜歡鋼琴，也正在持續練習。
-                    希望未來可以學會更多喜歡的歌曲，
-                    享受用音樂表達自己的感覺。
-                </p>
-            </div>
-
-            <div class="recommendation">
-                <h3>My Piano Goal</h3>
-                <p>
-                    希望能夠挑戰更多不同風格的鋼琴曲，
-                    也想練習自己喜歡的動漫與遊戲配樂。
-                </p>
-            </div>
-        `
-    },
-
-    anime: {
-        icon: "🌸",
-        title: "Anime 動漫",
-        description: "進入不同作品的奇妙世界。",
-        details: `
-            <div class="recommendation">
-                <h3>My Anime World</h3>
-                <p>
-                    我喜歡動漫中的故事、角色與世界觀。
-                    不同的作品都有自己的魅力，
-                    也能帶給我不同的感受與想像。
-                </p>
-            </div>
-        `
-    },
-
-    novel: {
-        icon: "📖",
-        title: "My Book List",
-        description: "分享兩本我想推薦的小說 ♡",
-        details: `
-            <div class="book-card">
-                <div class="book-cover">
-                    <span>📕</span>
-                    <p>請解開<br>故事謎底</p>
-                </div>
-
-                <div class="book-info">
-                    <span class="recommend-label">01 · Mystery</span>
-                    <h3>《請解開故事謎底》</h3>
-                    <p>
-                        喜歡懸疑、推理與解謎故事的人可以看看。
-                        跟著故事中的線索，一步步探索隱藏在事件背後的謎團。
-                    </p>
-                    <a href="https://www.google.com/search?q=請解開故事謎底+小說"
-                       target="_blank" rel="noopener noreferrer">
-                        查看書籍資訊 →
-                    </a>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover second-book">
-                    <span>🐑</span>
-                    <p>仿生人會夢見<br>電子羊嗎？</p>
-                </div>
-
-                <div class="book-info">
-                    <span class="recommend-label">02 · Science Fiction</span>
-                    <h3>《仿生人會夢見電子羊嗎？》</h3>
-                    <p>
-                        作者：菲利普・K・迪克
-                        <br>
-                        一部探討人類與仿生人關係的科幻小說，
-                        也讓讀者思考情感、生命與人性的界線。
-                    </p>
-                    <a href="https://www.google.com/search?q=仿生人會夢見電子羊嗎+小說"
-                       target="_blank" rel="noopener noreferrer">
-                        查看書籍資訊 →
-                    </a>
-                </div>
-            </div>
-        `
-    },
-
-    dessert: {
-        icon: "🍓",
-        title: "Dessert 甜點",
-        description: "甜點是日常生活中的小小幸福 ♡",
-        details: `
-            <div class="recommendation">
-                <span class="recommend-label">Dessert Spot 01</span>
-                <h3>布朗尼哥 Brownie Bro</h3>
-                <p>
-                    喜歡巧克力風味甜點的人，
-                    可以把這家店加入自己的甜點清單。
-                </p>
-                <a href="https://www.google.com/maps/search/?api=1&query=布朗尼哥+Brownie+Bro+新莊"
-                   target="_blank" rel="noopener noreferrer">
-                    查看店家地圖 →
-                </a>
-            </div>
-
-            <div class="recommendation">
-                <span class="recommend-label">Dessert Spot 02</span>
-                <h3>輔大食科系霜淇淋</h3>
-                <p>
-                    輔仁大學校園裡的甜點選擇，
-                    適合想吃冰涼甜食的時候。
-                </p>
-                <a href="https://www.google.com/maps/search/?api=1&query=輔大食科系霜淇淋"
-                   target="_blank" rel="noopener noreferrer">
-                    查看店家地圖 →
-                </a>
-            </div>
-        `
-    }
-};
-
-/* 開啟興趣視窗 */
-function showInterest(type) {
-    const data = interestData[type];
-
-    document.getElementById("interestIcon").textContent = data.icon;
-    document.getElementById("interestTitle").textContent = data.title;
-    document.getElementById("interestDescription").textContent = data.description;
-    document.getElementById("interestDetails").innerHTML = data.details;
-
-    document.getElementById("interestModal").classList.add("active");
-    document.body.style.overflow = "hidden";
-}
-
-/* 關閉興趣視窗 */
-function closeInterest() {
-    document.getElementById("interestModal").classList.remove("active");
-    document.body.style.overflow = "";
-}
-
-/* 點擊視窗外面關閉 */
-document.getElementById("interestModal").addEventListener("click", function(event) {
-    if (event.target === this) {
-        closeInterest();
-    }
-});
-
-/* ESC 關閉 */
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeInterest();
-    }
-});
-
-/* 滾動動畫 */
-const revealElements = document.querySelectorAll(".reveal");
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-    });
-}, {
-    threshold: 0.15
-});
-
-revealElements.forEach((element) => {
-    observer.observe(element);
-});
-</script>
-
+  </footer>
 </body>
 </html>
 
 
 
-    <!-- 連結 JavaScript -->
-    <script src="script.js"></script>
 
-</body>
-</html>
+
+
