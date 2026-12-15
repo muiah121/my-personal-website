@@ -8,7 +8,6 @@
   <title>Keira | Personal Website</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <header>
     <nav>
@@ -26,38 +25,28 @@
   </header>
 
   <main>
-
-    <!-- 首頁 -->
     <section id="home">
       <div class="hero">
         <div class="hero-text">
           <p class="hello">WELCOME TO MY WEBSITE</p>
           <h1>Hi, I'm Keira.</h1>
           <h2>Medical Informatics Student</h2>
-
           <p class="hero-description">
             喜歡音樂、動漫、鋼琴與閱讀小說。<br>
             正在探索程式設計的世界，<br>
             期待透過每一次學習，累積更多可能。
           </p>
-
           <a href="#about" class="main-button">認識我 →</a>
         </div>
-
         <div class="profile">
           <img src="assets/IMG_2932%20(2).jpg" alt="Keira 的個人照片">
         </div>
       </div>
     </section>
 
-    <!-- 關於我 -->
     <section id="about">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>About Me</h2>
-          <p>關於我</p>
-        </div>
-
+        <div class="section-title"><h2>About Me</h2><p>關於我</p></div>
         <div class="about-card">
           <p>
             你好！我是 Keira，目前就讀於輔仁大學醫療資訊與創新學士學位學程。
@@ -65,7 +54,6 @@
             目前正在學習 HTML、CSS、Java 和 Python，希望透過不同的課程與專案，
             慢慢累積自己的程式設計能力。
           </p>
-
           <div class="contact-info">
             <p>🎓 輔仁大學｜醫療資訊與創新學士學位學程</p>
             <p>✉️ cherry.wu0202@gmail.com</p>
@@ -74,73 +62,52 @@
       </div>
     </section>
 
-    <!-- 技能展示 -->
     <section id="skills">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>My Skills</h2>
-          <p>目前正在學習的技能</p>
+        <div class="section-title"><h2>My Skills</h2><p>目前正在學習的技能</p></div>
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML</h3><p>網頁結構</p></div>
+          <div class="skill-card"><div class="skill-icon">🎨</div><h3>CSS</h3><p>網頁樣式設計</p></div>
+          <div class="skill-card"><div class="skill-icon">☕</div><h3>Java</h3><p>物件導向程式設計</p></div>
+          <div class="skill-card"><div class="skill-icon">🐍</div><h3>Python</h3><p>基礎程式設計</p></div>
         </div>
-
-        <div class="skill-tags">
-          <span class="skill-tag">🌐 HTML</span>
-          <span class="skill-tag">🎨 CSS</span>
-          <span class="skill-tag">☕ Java</span>
-          <span class="skill-tag">🐍 Python</span>
-          <span class="skill-tag">💻 C++</span>
-          <span class="skill-tag">🐧 Linux</span>
-          <span class="skill-tag">🔍 Wireshark</span>
-        </div>
-
-        <p class="skills-note">
-          持續透過課堂練習與實作，累積不同領域的程式設計能力。
-        </p>
       </div>
     </section>
 
-    <!-- 學習經歷 -->
     <section id="experience">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>My Experience</h2>
-          <p>學習歷程</p>
-        </div>
-
+        <div class="section-title"><h2>My Experience</h2><p>學習歷程</p></div>
         <div class="timeline">
 
-          <!-- 高中 -->
+          <!-- 高中經歷 -->
           <div class="timeline-item">
-            <span class="timeline-period">高中時期</span>
-            <h3>🔌 Arduino 電路實作</h3>
+            <h3>高中｜Arduino 電路實作</h3>
             <p>
               在老師的指導下，使用 Arduino UNO、麵包板及 LED 元件，
-              依照示範完成簡單的點燈電路。
+              依照老師的示範完成簡單的點燈電路。
               透過實際接線，初步認識電子元件與基本電路。
             </p>
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-period">高中時期</span>
-            <h3>💻 C++ 圖形程式設計</h3>
+            <h3>高中｜C++ 圖形程式設計</h3>
             <p>
               使用 C++ 語言編寫程式，透過程式輸出製作米奇圖案。
-              練習程式語法，並嘗試將程式碼轉換成視覺化的圖形成果。
+              練習 C++ 基本語法，並將程式碼轉換成圖形成果。
             </p>
           </div>
 
-          <!-- 大一 -->
+          <!-- 大學經歷 -->
           <div class="timeline-item">
-            <span class="timeline-period">大一｜輔仁大學</span>
-            <h3>☕ Java 物件導向程式設計</h3>
+            <h3>大一｜Java 物件導向程式設計</h3>
             <p>
-              學習 Java 類別、物件、建構子、封裝、繼承與多型等概念，
-              透過課堂作業練習物件導向程式設計。
+              學習 Java 類別、物件、建構子、封裝與繼承等物件導向概念。
+              透過課堂作業練習程式撰寫與錯誤修正。
             </p>
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-period">大一｜輔仁大學</span>
-            <h3>🔍 Linux Shell 與 Wireshark</h3>
+            <h3>大一｜Linux Shell 與 Wireshark</h3>
             <p>
               練習 Linux 指令與 Shell Script，
               並使用 Wireshark 觀察網路封包，
@@ -149,11 +116,10 @@
           </div>
 
           <div class="timeline-item">
-            <span class="timeline-period">大一｜輔仁大學</span>
-            <h3>🌷 製作個人 GitHub 網站</h3>
+            <h3>大一｜製作個人 GitHub 網站</h3>
             <p>
-              使用 HTML、CSS 與 JavaScript 製作個人網站，
-              學習網頁排版、設計與 GitHub Pages 網站發布。
+              使用 HTML、CSS 製作個人網站，
+              並學習 Git 與 GitHub Pages 的網站發布。
             </p>
           </div>
 
@@ -161,14 +127,9 @@
       </div>
     </section>
 
-    <!-- 作品集 -->
     <section id="projects">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>My Portfolio</h2>
-          <p>學習作品</p>
-        </div>
-
+        <div class="section-title"><h2>My Portfolio</h2><p>學習作品</p></div>
         <div class="project-grid">
 
           <div class="project-card">
@@ -176,14 +137,11 @@
             <div class="project-content">
               <h3>個人簡歷網站</h3>
               <p>
-                使用 HTML、CSS 與 JavaScript 製作個人網站，
-                展示自我介紹、技能、學習歷程與興趣。
+                使用 HTML、CSS 製作個人網站，
+                展示自我介紹、技能與學習歷程。
               </p>
-              <p>
-                <strong>我的負責內容：</strong>
-                網頁架構設計、內容編排、版面設計與網站製作。
-              </p>
-              <span class="tag">HTML / CSS / JavaScript</span>
+              <p><strong>我的負責內容：</strong>網頁架構設計、內容編排與版面設計。</p>
+              <span class="tag">HTML / CSS</span>
             </div>
           </div>
 
@@ -192,13 +150,9 @@
             <div class="project-content">
               <h3>Java 程式設計作業</h3>
               <p>
-                透過課堂程式練習，學習類別、物件、陣列、
-                封裝與物件導向程式設計。
+                透過程式練習學習類別、物件、陣列與物件導向概念。
               </p>
-              <p>
-                <strong>我的負責內容：</strong>
-                撰寫 Java 程式碼、測試程式並修正錯誤。
-              </p>
+              <p><strong>我的負責內容：</strong>撰寫 Java 程式碼、測試程式並修正錯誤。</p>
               <span class="tag">Java</span>
             </div>
           </div>
@@ -208,13 +162,10 @@
             <div class="project-content">
               <h3>Linux 與 Wireshark</h3>
               <p>
-                練習 Linux Shell 指令與 Shell Script，
-                並使用 Wireshark 觀察 HTTP 網路封包。
+                練習 Linux Shell 指令，
+                並透過 Wireshark 觀察 HTTP 封包。
               </p>
-              <p>
-                <strong>我的負責內容：</strong>
-                操作 Linux 環境、執行指令、擷取封包與整理實作結果。
-              </p>
+              <p><strong>我的負責內容：</strong>操作 Linux 環境、執行指令及觀察封包。</p>
               <span class="tag">Linux / Wireshark</span>
             </div>
           </div>
@@ -223,14 +174,9 @@
       </div>
     </section>
 
-    <!-- 興趣 -->
     <section id="interests">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>My Interests</h2>
-          <p>Click to explore my little world ♡</p>
-        </div>
-
+        <div class="section-title"><h2>My Interests</h2><p>Click to explore my little world ♡</p></div>
         <div class="interest-box">
           <button class="interest" type="button" data-interest="music">🎵 音樂</button>
           <button class="interest" type="button" data-interest="piano">🎹 鋼琴</button>
@@ -241,18 +187,10 @@
       </div>
     </section>
 
-    <!-- 興趣互動視窗 -->
+    <!-- 所有興趣內容會由 JavaScript 放進這個視窗 -->
     <div class="interest-modal" id="interestModal" aria-hidden="true">
-      <div class="interest-modal-content"
-           role="dialog"
-           aria-modal="true"
-           aria-labelledby="interestTitle">
-
-        <button class="close-button"
-                id="closeModal"
-                type="button"
-                aria-label="關閉視窗">×</button>
-
+      <div class="interest-modal-content" role="dialog" aria-modal="true" aria-labelledby="interestTitle">
+        <button class="close-button" id="closeModal" type="button" aria-label="關閉視窗">×</button>
         <div class="modal-icon" id="interestIcon"></div>
         <h2 id="interestTitle"></h2>
         <p class="modal-intro" id="interestDescription"></p>
@@ -260,34 +198,15 @@
       </div>
     </div>
 
-    <!-- 聯絡方式 -->
     <section id="contact">
       <div class="container reveal">
-        <div class="section-title">
-          <h2>Contact Me</h2>
-          <p>歡迎與我聯絡</p>
-        </div>
-
+        <div class="section-title"><h2>Contact Me</h2><p>歡迎與我聯絡</p></div>
         <div class="contact-card">
-          <p>
-            ✉️ Email：
-            <a href="mailto:cherry.wu0202@gmail.com">
-              cherry.wu0202@gmail.com
-            </a>
-          </p>
-
-          <p>
-            📷 Instagram：
-            <a href="https://www.instagram.com/wiunjk_22194/"
-               target="_blank"
-               rel="noopener noreferrer">
-              @wiunjk_22194
-            </a>
-          </p>
+          <p>✉️ Email：<a href="mailto:cherry.wu0202@gmail.com">cherry.wu0202@gmail.com</a></p>
+          <p>📷 Instagram：<a href="https://www.instagram.com/wiunjk_22194/" target="_blank" rel="noopener noreferrer">@wiunjk_22194</a></p>
         </div>
       </div>
     </section>
-
   </main>
 
   <footer>
