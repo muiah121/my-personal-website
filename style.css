@@ -39,12 +39,11 @@ button {
   font: inherit;
 }
 
-/* 導覽列 */
 header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: rgba(255, 250, 244, .94);
+  background: rgba(255,250,244,.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #eee3d8;
 }
@@ -82,7 +81,6 @@ nav {
   color: var(--strawberry);
 }
 
-/* 共用區塊 */
 section {
   padding: 96px 24px;
   scroll-margin-top: 70px;
@@ -171,7 +169,7 @@ section {
   transform: translateY(-3px);
 }
 
-/* 個人照片圓圈 */
+/* 個人插畫圓圈 */
 .profile {
   width: 270px;
   height: 270px;
@@ -519,7 +517,7 @@ section {
   transform: translateY(-2px);
 }
 
-/* 小說推薦卡片 */
+/* 小說與動漫推薦卡片 */
 .book-card {
   display: flex;
   align-items: center;
@@ -665,7 +663,6 @@ footer {
     opacity: 0;
     transform: translateY(12px) scale(.98);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -740,4 +737,3 @@ footer {
     padding: 38px 14px 22px;
   }
 }
-
