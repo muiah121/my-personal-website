@@ -1,5 +1,4 @@
 
-
 const interestData = {
   music: {
     icon: "🎵",
@@ -26,7 +25,6 @@ const interestData = {
           </a>
         </div>
       </article>
-
       <article class="music-card">
         <div class="music-cover second">
           <div>
@@ -72,7 +70,6 @@ const interestData = {
           </a>
         </div>
       </article>
-
       <article class="book-card">
         <div class="book-cover second">
           <span>🐑</span>
@@ -141,7 +138,6 @@ const interestData = {
           </a>
         </div>
       </article>
-
       <article class="book-card">
         <div class="book-cover second">
           <span>🏝️</span>
@@ -160,7 +156,6 @@ const interestData = {
           </a>
         </div>
       </article>
-
       <article class="book-card">
         <div class="book-cover">
           <span>👻</span>
@@ -197,7 +192,6 @@ const interestData = {
           查看店家地圖 →
         </a>
       </div>
-
       <div class="recommendation">
         <h3>輔大食科系霜淇淋</h3>
         <p>
@@ -212,7 +206,7 @@ const interestData = {
   }
 };
 
-/* 取得彈出視窗 */
+/* 取得興趣彈出視窗 */
 const modal = document.getElementById("interestModal");
 
 /* 顯示興趣內容 */
@@ -223,7 +217,8 @@ function showInterest(type) {
 
   document.getElementById("interestIcon").textContent = data.icon;
   document.getElementById("interestTitle").textContent = data.title;
-  document.getElementById("interestDescription").textContent = data.description;
+  document.getElementById("interestDescription").textContent =
+    data.description;
   document.getElementById("interestDetails").innerHTML = data.details;
 
   modal.classList.add("active");
@@ -233,7 +228,7 @@ function showInterest(type) {
   document.getElementById("closeModal").focus();
 }
 
-/* 關閉彈出視窗 */
+/* 關閉興趣彈出視窗 */
 function closeInterest() {
   modal.classList.remove("active");
   modal.setAttribute("aria-hidden", "true");
@@ -248,19 +243,111 @@ document.querySelectorAll("[data-interest]").forEach(button => {
 });
 
 /* 點擊關閉按鈕 */
-document.getElementById("closeModal").addEventListener("click", closeInterest);
+document.getElementById("closeModal").addEventListener(
+  "click",
+  closeInterest
+);
 
-/* 點擊視窗外面關閉 */
+/* 點擊興趣視窗外面關閉 */
 modal.addEventListener("click", event => {
   if (event.target === modal) {
     closeInterest();
   }
 });
 
-/* 按下 ESC 關閉 */
+/* ===== 高中經歷作品介紹 ===== */
+
+const experienceData = {
+  arduino: {
+    icon: "💡",
+    title: "Arduino 電路實作",
+    description: "高中｜電子電路學習經驗",
+    subtitle: "LED 點燈電路",
+    image: "assets/IMG_2938.jpeg",
+    text: "在老師的指導與示範下，使用 Arduino UNO、麵包板及 LED 元件完成簡單的點燈電路。透過實際接線，認識基本電子元件與電路連接方式。"
+  },
+
+  mickey: {
+    icon: "🐭",
+    title: "C++ 圖形程式設計",
+    description: "高中｜C++ 程式練習",
+    subtitle: "米奇圖案輸出",
+    image: "assets/IMG_2937.jpeg",
+    text: "使用 C++ 撰寫程式，透過文字與符號的排列輸出米奇圖案。藉由這次練習，熟悉基本語法，並將程式邏輯轉換成視覺化的成果。"
+  }
+};
+
+/* 取得經歷彈出視窗 */
+const experienceModal = document.getElementById("experienceModal");
+const closeExperienceButton =
+  document.getElementById("closeExperienceModal");
+
+/* 顯示高中作品內容 */
+function showExperience(type) {
+  const data = experienceData[type];
+
+  if (!data) return;
+
+  document.getElementById("experienceIcon").textContent = data.icon;
+  document.getElementById("experienceTitle").textContent = data.title;
+  document.getElementById("experienceDescription").textContent =
+    data.description;
+  document.getElementById("experienceSubtitle").textContent =
+    data.subtitle;
+  document.getElementById("experienceText").textContent = data.text;
+
+  const image = document.getElementById("experienceImage");
+  image.src = data.image;
+  image.alt = data.title;
+
+  experienceModal.classList.add("active");
+  experienceModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  closeExperienceButton.focus();
+}
+
+/* 關閉高中作品視窗 */
+function closeExperience() {
+  experienceModal.classList.remove("active");
+  experienceModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+/* 點擊高中經歷卡片 */
+document.querySelectorAll("[data-experience]").forEach(item => {
+  item.addEventListener("click", () => {
+    showExperience(item.dataset.experience);
+  });
+
+  item.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showExperience(item.dataset.experience);
+    }
+  });
+});
+
+/* 點擊關閉按鈕 */
+closeExperienceButton.addEventListener("click", closeExperience);
+
+/* 點擊高中作品視窗外面關閉 */
+experienceModal.addEventListener("click", event => {
+  if (event.target === experienceModal) {
+    closeExperience();
+  }
+});
+
+/* 按下 ESC 關閉視窗 */
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && modal.classList.contains("active")) {
-    closeInterest();
+  if (event.key === "Escape") {
+    if (modal.classList.contains("active")) {
+      closeInterest();
+    }
+
+    if (experienceModal.classList.contains("active")) {
+      closeExperience();
+    }
   }
 });
 
@@ -279,4 +366,3 @@ const revealObserver = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(element => {
   revealObserver.observe(element);
 });
-
