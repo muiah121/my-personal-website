@@ -7,8 +7,8 @@
   <meta name="description" content="Keira 的個人網站，分享學習歷程、作品與生活興趣。">
   <title>Keira | Personal Website</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
+
 <body>
   <header>
     <nav>
@@ -26,26 +26,31 @@
   </header>
 
   <main>
+    <!-- 首頁 -->
     <section id="home">
       <div class="hero">
         <div class="hero-text">
           <p class="hello">WELCOME TO MY WEBSITE</p>
           <h1>Hi, I'm Keira.</h1>
           <h2>Medical Informatics Student</h2>
+
           <p class="hero-description">
             喜歡音樂、動漫、鋼琴與閱讀小說。<br>
             正在探索程式設計的世界，<br>
             期待透過每一次學習，累積更多可能。
           </p>
+
           <a href="#about" class="main-button">認識我 →</a>
         </div>
 
+        <!-- 個人照片：已換成新上傳的圖片 -->
         <div class="profile">
-          <img src="assets/image.webp" alt="Keira 的個人插畫">
+          <img src="assets/IMG_2932%20(2).jpg" alt="Keira 的個人照片">
         </div>
       </div>
     </section>
 
+    <!-- 關於我 -->
     <section id="about">
       <div class="container reveal">
         <div class="section-title">
@@ -69,6 +74,7 @@
       </div>
     </section>
 
+    <!-- 技能 -->
     <section id="skills">
       <div class="container reveal">
         <div class="section-title">
@@ -104,6 +110,7 @@
       </div>
     </section>
 
+    <!-- 學習經歷 -->
     <section id="experience">
       <div class="container reveal">
         <div class="section-title">
@@ -130,6 +137,7 @@
       </div>
     </section>
 
+    <!-- 作品集 -->
     <section id="projects">
       <div class="container reveal">
         <div class="section-title">
@@ -168,6 +176,7 @@
       </div>
     </section>
 
+    <!-- 興趣 -->
     <section id="interests">
       <div class="container reveal">
         <div class="section-title">
@@ -185,22 +194,21 @@
       </div>
     </section>
 
+    <!-- 興趣彈出視窗 -->
     <div class="interest-modal" id="interestModal" aria-hidden="true">
-      <div class="interest-modal-content"
-           role="dialog"
-           aria-modal="true"
-           aria-labelledby="interestTitle">
+      <div class="interest-modal-content" role="dialog" aria-modal="true" aria-labelledby="interestTitle">
 
-        <button class="close-button" id="closeModal"
-                type="button" aria-label="關閉視窗">×</button>
+        <button class="close-button" id="closeModal" type="button" aria-label="關閉視窗">×</button>
 
         <div class="modal-icon" id="interestIcon"></div>
         <h2 id="interestTitle"></h2>
         <p class="modal-intro" id="interestDescription"></p>
         <div id="interestDetails"></div>
+
       </div>
     </div>
 
+    <!-- 聯絡資訊 -->
     <section id="contact">
       <div class="container reveal">
         <div class="section-title">
@@ -219,7 +227,8 @@
           <p>
             📷 Instagram：
             <a href="https://www.instagram.com/wiunjk_22194/"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
               @wiunjk_22194
             </a>
           </p>
@@ -232,11 +241,7 @@
     <p>© 2026 Keira's Personal Website 🍓</p>
     <p>Made with love and creativity.</p>
   </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
-
-
-
-
-
-
