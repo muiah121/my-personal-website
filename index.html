@@ -7,7 +7,6 @@
   <meta name="description" content="Keira 的個人網站，分享學習歷程、作品與生活興趣。">
   <title>Keira | Personal Website</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -40,7 +39,11 @@
           </p>
           <a href="#about" class="main-button">認識我 →</a>
         </div>
-        <div class="profile" aria-label="草莓插圖">🍓</div>
+
+        <!-- 個人插畫 -->
+        <div class="profile">
+          <img src="assets/keira.webp" alt="Keira 的個人插畫">
+        </div>
       </div>
     </section>
 
@@ -51,6 +54,7 @@
           <h2>About Me</h2>
           <p>關於我</p>
         </div>
+
         <div class="about-card">
           <p>
             你好！我是 Keira，目前就讀於輔仁大學醫療資訊與創新學士學位學程。
@@ -58,6 +62,7 @@
             目前正在學習 HTML、CSS、Java 和 Python，希望透過不同的課程與專案，
             慢慢累積自己的程式設計能力。
           </p>
+
           <div class="contact-info">
             <p>🎓 輔仁大學｜醫療資訊與創新學士學位學程</p>
             <p>✉️ cherry.wu0202@gmail.com</p>
@@ -73,22 +78,26 @@
           <h2>My Skills</h2>
           <p>目前正在學習的技能</p>
         </div>
+
         <div class="skills-grid">
           <div class="skill-card">
             <div class="skill-icon">🌐</div>
             <h3>HTML</h3>
             <p>網頁結構</p>
           </div>
+
           <div class="skill-card">
             <div class="skill-icon">🎨</div>
             <h3>CSS</h3>
             <p>網頁樣式設計</p>
           </div>
+
           <div class="skill-card">
             <div class="skill-icon">☕</div>
             <h3>Java</h3>
             <p>物件導向程式設計</p>
           </div>
+
           <div class="skill-card">
             <div class="skill-icon">🐍</div>
             <h3>Python</h3>
@@ -105,15 +114,18 @@
           <h2>My Experience</h2>
           <p>學習歷程</p>
         </div>
+
         <div class="timeline">
           <div class="timeline-item">
             <h3>Java 物件導向程式設計</h3>
             <p>學習 Java 類別、物件、建構子、封裝與繼承等物件導向概念。</p>
           </div>
+
           <div class="timeline-item">
             <h3>Linux Shell 與 Wireshark</h3>
             <p>練習 Linux 指令與 Shell Script，並使用 Wireshark 觀察網路封包。</p>
           </div>
+
           <div class="timeline-item">
             <h3>製作個人 GitHub 網站</h3>
             <p>使用 HTML、CSS 製作個人網站，並學習 Git 與 GitHub 的版本管理。</p>
@@ -129,6 +141,7 @@
           <h2>My Portfolio</h2>
           <p>學習作品</p>
         </div>
+
         <div class="project-grid">
           <div class="project-card">
             <div class="project-image">💻</div>
@@ -138,6 +151,7 @@
               <span class="tag">HTML / CSS</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="project-image">☕</div>
             <div class="project-content">
@@ -146,6 +160,7 @@
               <span class="tag">Java</span>
             </div>
           </div>
+
           <div class="project-card">
             <div class="project-image">🔍</div>
             <div class="project-content">
@@ -165,6 +180,7 @@
           <h2>My Interests</h2>
           <p>Click to explore my little world ♡</p>
         </div>
+
         <div class="interest-box">
           <button class="interest" type="button" data-interest="music">🎵 音樂</button>
           <button class="interest" type="button" data-interest="piano">🎹 鋼琴</button>
@@ -181,8 +197,10 @@
            role="dialog"
            aria-modal="true"
            aria-labelledby="interestTitle">
+
         <button class="close-button" id="closeModal"
                 type="button" aria-label="關閉視窗">×</button>
+
         <div class="modal-icon" id="interestIcon"></div>
         <h2 id="interestTitle"></h2>
         <p class="modal-intro" id="interestDescription"></p>
@@ -197,6 +215,7 @@
           <h2>Contact Me</h2>
           <p>歡迎與我聯絡</p>
         </div>
+
         <div class="contact-card">
           <p>
             ✉️ Email：
@@ -204,6 +223,7 @@
               cherry.wu0202@gmail.com
             </a>
           </p>
+
           <p>
             📷 Instagram：
             <a href="https://www.instagram.com/wiunjk_22194/"
@@ -220,6 +240,9 @@
     <p>© 2026 Keira's Personal Website 🍓</p>
     <p>Made with love and creativity.</p>
   </footer>
+
+  <!-- 連接原本的 JavaScript -->
+  <script src="script.js" defer></script>
 </body>
 </html>
 
