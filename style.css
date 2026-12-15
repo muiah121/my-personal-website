@@ -1,3 +1,4 @@
+
 :root {
   --cream: #fffaf4;
   --oat: #eadbc9;
@@ -168,7 +169,7 @@ section {
   transform: translateY(-3px);
 }
 
-/* 個人插畫圓圈 */
+/* 個人照片圓圈 */
 .profile {
   width: 270px;
   height: 270px;
@@ -284,6 +285,28 @@ section {
   color: #89786c;
 }
 
+/* 高中經歷點擊效果 */
+.timeline-clickable {
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.timeline-clickable:hover,
+.timeline-clickable:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.experience-hint {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--strawberry);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* 作品集 */
 .project-grid {
   display: grid;
@@ -372,7 +395,7 @@ section {
   outline: none;
 }
 
-/* 興趣彈出視窗 */
+/* 興趣與經歷共用彈出視窗 */
 .interest-modal {
   display: none;
   position: fixed;
@@ -431,6 +454,43 @@ section {
   text-align: center;
   color: #89786c;
   margin: 0 0 20px;
+}
+
+/* 高中作品圖片介紹 */
+.experience-modal-content {
+  width: min(760px, 100%);
+}
+
+.experience-detail {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #eee2d7;
+  border-radius: 18px;
+  text-align: left;
+}
+
+.experience-detail img {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--milk-pink);
+}
+
+.experience-detail-text h3 {
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.experience-detail-text p {
+  color: #89786c;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 /* 音樂推薦卡片 */
@@ -734,5 +794,13 @@ footer {
 
   .interest-modal-content {
     padding: 38px 14px 22px;
+  }
+
+  .experience-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-detail img {
+    max-height: 280px;
   }
 }
